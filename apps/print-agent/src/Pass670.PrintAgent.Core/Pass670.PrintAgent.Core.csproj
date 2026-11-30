@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Pass670.PrintAgent</RootNamespace>
+    <AssemblyName>Pass670.PrintAgent.Core</AssemblyName>
+    <!-- Platform neutral: protocol, pairing, job pipeline. Everything Windows-specific lives in .Windows -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SocketIOClient" Version="4.0.5" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Pass670.PrintAgent.Tests" />
+  </ItemGroup>
+
+</Project>

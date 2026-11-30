@@ -153,6 +153,35 @@ export class CardPrintingService {
     });
   }
 
+  /**
+   * QUEUED_PRINT → APPROVED: the print job was cancelled, could not be rendered or never reached
+   * the printer. Cards in any other state are left untouched (returns false).
+   */
+  async releaseQueued(id: string, reason: string, actor: PrintActor | null): Promise<boolean> {
+    const card = await this.card(id);
+    if (card.status !== 'QUEUED_PRINT') return false;
+    assertCardTransition('QUEUED_PRINT', 'APPROVED');
+    await this.prisma.$transaction(async (tx) => {
+      const updated = await tx.idCard.updateMany({
+        where: { id, status: 'QUEUED_PRINT' },
+        data: { status: 'APPROVED' },
+      });
+      if (updated.count !== 1) return;
+      await this.audit.record(
+        {
+          action: 'CARD_QUEUED',
+          entityType: 'IdCard',
+          entityId: id,
+          actor: actor ? { userId: actor.id, username: actor.username } : { username: 'system' },
+          before: { status: 'QUEUED_PRINT' },
+          after: { status: 'APPROVED', reason },
+        },
+        tx,
+      );
+    });
+    return true;
+  }
+
   /** What the print operator may see: approved cards waiting for (or in) printing — oldest first. */
   queue() {
     return this.prisma.idCard.findMany({

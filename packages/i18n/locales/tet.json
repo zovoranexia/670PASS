@@ -343,7 +343,11 @@
       "PRINT_AGENT_PAIRED": "Ajente impresaun liga ona",
       "PRINT_AGENT_REVOKED": "Ajente impresaun revoga",
       "CONSUMABLE_ADJUSTED": "Estoke material ajusta",
-      "REPORT_EXPORTED": "Relatóriu esporta"
+      "REPORT_EXPORTED": "Relatóriu esporta",
+      "PRINT_AGENT_CREATED": "Ajente impresaun kria ona",
+      "PRINT_JOB_CREATED": "Serbisu impresaun kria ona",
+      "PRINT_JOB_FAILED": "Serbisu impresaun falla",
+      "PRINT_JOB_CANCELLED": "Serbisu impresaun kansela ona"
     },
     "dynamicField": {
       "fullName": "Naran kompletu",
@@ -661,8 +665,26 @@
       "pairingCode": "Kódigu ligasaun",
       "pairingInstructions": "Hatama kódigu dala ida ne'e iha Ajente Impresaun 670PASS iha komputadór impresaun. Kódigu ne'e sei remata iha minutu 15.",
       "revoke": "Revoga ajente",
-      "ribbonLevel": "Fita sobra"
-    }
+      "ribbonLevel": "Fita sobra",
+      "expiresAt": "Válidu to'o {time}",
+      "noPrinter": "Seidauk iha impresora ne'ebé relata",
+      "cardsRemaining": "Kartaun ne'ebé sei iha",
+      "printerStatus": "Estadu impresora",
+      "notReady": "La prontu",
+      "duplex": "Dupla fasi",
+      "awaitingPairing": "Hein estasaun impresaun atu hamutuk ho kódigu.",
+      "repair": "Kódigu parseria foun",
+      "subtitle": "Estasaun impresaun ne'ebé bele imprime kartaun ba organizasaun ne'e",
+      "none": "Seidauk iha estasaun impresaun. Aumenta ida no hamutuk ho Ajente Impresaun 670PASS.",
+      "revokeWarning": "{name} sei diskonekta no la bele imprime tan. Serbisu ne'ebé seidauk remata sei kansela."
+    },
+    "preview": "Haree uluk impresaun",
+    "previewHint": "Ne'e arte ho 300 DPI loloos ne'ebé haruka ba impresora.",
+    "retried": "Serbisu impresaun foun kria ona.",
+    "noJobs": "Seidauk iha serbisu impresaun",
+    "priorityHigh": "Aas",
+    "priorityNormal": "Normál",
+    "priorityLow": "Kraik"
   },
   "verify": {
     "title": "Verifikasaun Karta",
@@ -959,6 +981,10 @@
       "intro": "Ne'e Ita-boot nia rezumu loroloron husi 670PASS.",
       "expiringSection": "Karta ne'ebé besik remata",
       "stockSection": "Estoke material konsumu menus"
+    },
+    "printFailed": {
+      "title": "Serbisu impresaun falla",
+      "body": "Kartaun {serial} la bele imprime: {error}"
     }
   },
   "pdf": {
@@ -1051,7 +1077,13 @@
     "roleSystemImmutable": "Knaar integradu sira labele muda.",
     "roleInUse": "Knaar ida-ne'e sei atribui ba uza-na'in sira.",
     "roleNameTaken": "Knaar ho kódigu ida-ne'e eziste ona.",
-    "roleEscalation": "Ita-boot labele fó permisaun ne'ebé Ita-boot rasik la iha."
+    "roleEscalation": "Ita-boot labele fó permisaun ne'ebé Ita-boot rasik la iha.",
+    "agentNotFound": "Ajente impresaun la hetan.",
+    "agentCapability": "Ajente impresaun ne'ebé hili la suporta: {feature}.",
+    "printJobNotFound": "Serbisu impresaun la hetan.",
+    "jobNotCancellable": "Serbisu impresaun ida-ne'e la bele kansela tan.",
+    "jobNotRetryable": "Bele koko fali de'it serbisu impresaun ne'ebé falla.",
+    "assetLinkInvalid": "Liga download ne'e la válidu ka expira ona."
   },
   "validation": {
     "required": "Kampu ida-ne'e obrigatóriu.",

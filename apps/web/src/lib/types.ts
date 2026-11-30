@@ -440,3 +440,52 @@ export interface RoleDto {
   permissions: Permission[];
   userCount: number;
 }
+
+export interface AgentCapabilities {
+  duplex: boolean;
+  uvPanel: boolean;
+  rfidEncoder: boolean;
+  driver: string;
+}
+
+export interface AgentDto {
+  id: string;
+  name: string;
+  machineName: string | null;
+  agentVersion: string | null;
+  printerModel: string | null;
+  capabilities: AgentCapabilities | null;
+  status: 'PENDING_PAIRING' | 'ONLINE' | 'OFFLINE' | 'REVOKED';
+  online: boolean;
+  lastHeartbeatAt: string | null;
+  pairingPending: boolean;
+  pairingCodeExpiresAt: string | null;
+  runtime: {
+    printerReady: boolean;
+    printerStatus?: string;
+    ribbonRemainingPercent?: number;
+    cardsRemaining?: number;
+    at: string;
+  } | null;
+  createdAt: string;
+}
+
+export interface PrintJobDto {
+  id: string;
+  status: 'PENDING' | 'DISPATCHED' | 'PRINTING' | 'COMPLETED' | 'FAILED' | 'CANCELLED';
+  priority: number;
+  duplex: boolean;
+  applyUv: boolean;
+  encodeRfid: boolean;
+  retryCount: number;
+  errorCode: string | null;
+  errorMessage: string | null;
+  rfidUid: string | null;
+  createdAt: string;
+  dispatchedAt: string | null;
+  startedAt: string | null;
+  completedAt: string | null;
+  card: { id: string; cardSerialNo: string; personName: string };
+  agent: { id: string; name: string };
+  createdBy: { id: string; fullName: string };
+}

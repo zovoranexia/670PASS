@@ -19,10 +19,20 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
   reactStrictMode: true,
+  // socket.io-client always requests "/socket.io/?…" (trailing slash). Next's default 308 to the
+  // slash-less form makes the rewrite below hit "/socket.io" on the API, which answers 404, so the
+  // Backoffice would silently fall back to polling-only refreshes.
+  skipTrailingSlashRedirect: true,
   // Monorepo: trace workspace packages (@670pass/*) into the standalone bundle.
   outputFileTracingRoot: path.join(import.meta.dirname, '../../'),
   async rewrites() {
-    return [{ source: '/api/:path*', destination: `${API_INTERNAL_URL}/api/:path*` }];
+    return [
+      { source: '/api/:path*', destination: `${API_INTERNAL_URL}/api/:path*` },
+      // live updates (Socket.IO); in production nginx routes /socket.io straight to the API
+      // `:slash(/)` keeps the trailing slash: with `/socket.io/:path*` an empty :path* would drop it
+      // ("/socket.io"), which the engine.io server does not serve.
+      { source: '/socket.io:slash(/)', destination: `${API_INTERNAL_URL}/socket.io:slash` },
+    ];
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];

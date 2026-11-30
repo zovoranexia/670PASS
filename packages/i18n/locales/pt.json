@@ -343,7 +343,11 @@
       "PRINT_AGENT_PAIRED": "Agente de impressão emparelhado",
       "PRINT_AGENT_REVOKED": "Agente de impressão revogado",
       "CONSUMABLE_ADJUSTED": "Stock de consumíveis ajustado",
-      "REPORT_EXPORTED": "Relatório exportado"
+      "REPORT_EXPORTED": "Relatório exportado",
+      "PRINT_AGENT_CREATED": "Agente de impressão criado",
+      "PRINT_JOB_CREATED": "Trabalho de impressão criado",
+      "PRINT_JOB_FAILED": "Trabalho de impressão falhou",
+      "PRINT_JOB_CANCELLED": "Trabalho de impressão cancelado"
     },
     "dynamicField": {
       "fullName": "Nome completo",
@@ -661,8 +665,26 @@
       "pairingCode": "Código de emparelhamento",
       "pairingInstructions": "Introduza este código único no Agente de Impressão 670PASS do computador de impressão. Expira em 15 minutos.",
       "revoke": "Revogar agente",
-      "ribbonLevel": "Fita restante"
-    }
+      "ribbonLevel": "Fita restante",
+      "expiresAt": "Válido até {time}",
+      "noPrinter": "Ainda não foi comunicada nenhuma impressora",
+      "cardsRemaining": "Cartões restantes",
+      "printerStatus": "Estado da impressora",
+      "notReady": "Não está pronta",
+      "duplex": "Frente e verso",
+      "awaitingPairing": "A aguardar que o posto de impressão se associe com o código.",
+      "repair": "Novo código de associação",
+      "subtitle": "Postos de impressão que podem imprimir cartões para esta organização",
+      "none": "Ainda não há postos de impressão. Adicione um e associe-o ao Agente de Impressão 670PASS.",
+      "revokeWarning": "{name} será desligado e deixará de poder imprimir. Os trabalhos por concluir são cancelados."
+    },
+    "preview": "Pré-visualização de impressão",
+    "previewHint": "Esta é a arte exata a 300 DPI que é enviada para a impressora.",
+    "retried": "Foi criado um novo trabalho de impressão.",
+    "noJobs": "Ainda não há trabalhos de impressão",
+    "priorityHigh": "Alta",
+    "priorityNormal": "Normal",
+    "priorityLow": "Baixa"
   },
   "verify": {
     "title": "Verificação de Cartões",
@@ -959,6 +981,10 @@
       "intro": "Eis o seu resumo diário do 670PASS.",
       "expiringSection": "Cartões a expirar em breve",
       "stockSection": "Stock de consumíveis baixo"
+    },
+    "printFailed": {
+      "title": "Falha na impressão",
+      "body": "Não foi possível imprimir o cartão {serial}: {error}"
     }
   },
   "pdf": {
@@ -1051,7 +1077,13 @@
     "roleSystemImmutable": "Os perfis integrados não podem ser alterados.",
     "roleInUse": "Este perfil ainda está atribuído a utilizadores.",
     "roleNameTaken": "Já existe um perfil com este código.",
-    "roleEscalation": "Não pode conceder permissões que não possui."
+    "roleEscalation": "Não pode conceder permissões que não possui.",
+    "agentNotFound": "Agente de impressão não encontrado.",
+    "agentCapability": "O agente de impressão selecionado não suporta: {feature}.",
+    "printJobNotFound": "Trabalho de impressão não encontrado.",
+    "jobNotCancellable": "Este trabalho de impressão já não pode ser cancelado.",
+    "jobNotRetryable": "Só os trabalhos de impressão falhados podem ser repetidos.",
+    "assetLinkInvalid": "Esta ligação de transferência é inválida ou expirou."
   },
   "validation": {
     "required": "Este campo é obrigatório.",

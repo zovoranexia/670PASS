@@ -48,6 +48,15 @@ const envSchema = z.object({
   SMTP_FROM: z.string().default('670PASS <no-reply@670pass.local>'),
   /** Written by deploy/scripts/backup.sh, read by the dashboard Backup Health widget */
   BACKUP_STATUS_FILE: z.string().default('/var/backups/670pass/status.json'),
+
+  /** Base URL print agents use to download render assets (the API's address as seen from the print PC) */
+  PUBLIC_BASE_URL: z.url().optional(),
+  /** Lifetime of the signed asset URLs handed to a print agent */
+  PRINT_ASSET_TTL_SECONDS: z.coerce.number().int().min(60).max(3600).default(600),
+  /** Automatic retries of a failed print job (retryable failures only) */
+  PRINT_MAX_RETRIES: z.coerce.number().int().min(0).max(10).default(2),
+  /** Base delay before a failed job is re-sent (multiplied by the attempt number) */
+  PRINT_RETRY_DELAY_MS: z.coerce.number().int().min(0).max(300_000).default(5000),
 });
 
 export interface AppConfig {
@@ -82,6 +91,10 @@ export interface AppConfig {
   smtpUrl: string | null;
   smtpFrom: string;
   backupStatusFile: string;
+  publicBaseUrl: string;
+  printAssetTtlSeconds: number;
+  printMaxRetries: number;
+  printRetryDelayMs: number;
 }
 
 export const APP_CONFIG = Symbol('APP_CONFIG');
@@ -150,5 +163,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     smtpUrl: e.SMTP_URL?.trim() || null,
     smtpFrom: e.SMTP_FROM,
     backupStatusFile: e.BACKUP_STATUS_FILE,
+    publicBaseUrl: (e.PUBLIC_BASE_URL ?? `http://localhost:${e.PORT}`).replace(/\/+$/, ''),
+    printAssetTtlSeconds: e.PRINT_ASSET_TTL_SECONDS,
+    printMaxRetries: e.PRINT_MAX_RETRIES,
+    printRetryDelayMs: e.PRINT_RETRY_DELAY_MS,
   };
 }

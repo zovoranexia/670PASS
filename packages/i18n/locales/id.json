@@ -343,7 +343,11 @@
       "PRINT_AGENT_PAIRED": "Agen cetak dipasangkan",
       "PRINT_AGENT_REVOKED": "Agen cetak dicabut",
       "CONSUMABLE_ADJUSTED": "Stok bahan habis pakai disesuaikan",
-      "REPORT_EXPORTED": "Laporan diekspor"
+      "REPORT_EXPORTED": "Laporan diekspor",
+      "PRINT_AGENT_CREATED": "Agen cetak dibuat",
+      "PRINT_JOB_CREATED": "Pekerjaan cetak dibuat",
+      "PRINT_JOB_FAILED": "Pekerjaan cetak gagal",
+      "PRINT_JOB_CANCELLED": "Pekerjaan cetak dibatalkan"
     },
     "dynamicField": {
       "fullName": "Nama lengkap",
@@ -661,8 +665,26 @@
       "pairingCode": "Kode pemasangan",
       "pairingInstructions": "Masukkan kode sekali pakai ini di Agen Cetak 670PASS pada komputer pencetak. Kode berlaku selama 15 menit.",
       "revoke": "Cabut agen",
-      "ribbonLevel": "Sisa pita"
-    }
+      "ribbonLevel": "Sisa pita",
+      "expiresAt": "Berlaku sampai {time}",
+      "noPrinter": "Belum ada printer yang dilaporkan",
+      "cardsRemaining": "Sisa kartu",
+      "printerStatus": "Status printer",
+      "notReady": "Belum siap",
+      "duplex": "Dua sisi",
+      "awaitingPairing": "Menunggu stasiun cetak dipasangkan dengan kode.",
+      "repair": "Kode pemasangan baru",
+      "subtitle": "Stasiun cetak yang dapat mencetak kartu untuk organisasi ini",
+      "none": "Belum ada stasiun cetak. Tambahkan satu dan pasangkan dengan Agen Cetak 670PASS.",
+      "revokeWarning": "{name} akan diputus dan tidak dapat mencetak lagi. Pekerjaan yang belum selesai dibatalkan."
+    },
+    "preview": "Pratinjau cetak",
+    "previewHint": "Ini adalah artwork 300 DPI yang persis dikirim ke printer.",
+    "retried": "Pekerjaan cetak baru telah dibuat.",
+    "noJobs": "Belum ada pekerjaan cetak",
+    "priorityHigh": "Tinggi",
+    "priorityNormal": "Normal",
+    "priorityLow": "Rendah"
   },
   "verify": {
     "title": "Verifikasi Kartu",
@@ -959,6 +981,10 @@
       "intro": "Berikut ringkasan harian Anda dari 670PASS.",
       "expiringSection": "Kartu yang segera kedaluwarsa",
       "stockSection": "Stok bahan habis pakai menipis"
+    },
+    "printFailed": {
+      "title": "Pencetakan gagal",
+      "body": "Kartu {serial} tidak dapat dicetak: {error}"
     }
   },
   "pdf": {
@@ -1051,7 +1077,13 @@
     "roleSystemImmutable": "Peran bawaan tidak dapat diubah.",
     "roleInUse": "Peran ini masih ditetapkan kepada pengguna.",
     "roleNameTaken": "Peran dengan kode ini sudah ada.",
-    "roleEscalation": "Anda tidak dapat memberikan izin yang tidak Anda miliki."
+    "roleEscalation": "Anda tidak dapat memberikan izin yang tidak Anda miliki.",
+    "agentNotFound": "Agen cetak tidak ditemukan.",
+    "agentCapability": "Agen cetak yang dipilih tidak mendukung: {feature}.",
+    "printJobNotFound": "Pekerjaan cetak tidak ditemukan.",
+    "jobNotCancellable": "Pekerjaan cetak ini tidak dapat dibatalkan lagi.",
+    "jobNotRetryable": "Hanya pekerjaan cetak yang gagal yang dapat dicoba ulang.",
+    "assetLinkInvalid": "Tautan unduhan ini tidak valid atau sudah kedaluwarsa."
   },
   "validation": {
     "required": "Isian ini wajib diisi.",

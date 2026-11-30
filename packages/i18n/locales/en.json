@@ -343,7 +343,11 @@
       "PRINT_AGENT_PAIRED": "Print agent paired",
       "PRINT_AGENT_REVOKED": "Print agent revoked",
       "CONSUMABLE_ADJUSTED": "Consumable stock adjusted",
-      "REPORT_EXPORTED": "Report exported"
+      "REPORT_EXPORTED": "Report exported",
+      "PRINT_AGENT_CREATED": "Print agent created",
+      "PRINT_JOB_CREATED": "Print job created",
+      "PRINT_JOB_FAILED": "Print job failed",
+      "PRINT_JOB_CANCELLED": "Print job cancelled"
     },
     "dynamicField": {
       "fullName": "Full name",
@@ -661,8 +665,26 @@
       "pairingCode": "Pairing code",
       "pairingInstructions": "Enter this one-time code in the 670PASS Print Agent on the printing computer. It expires in 15 minutes.",
       "revoke": "Revoke agent",
-      "ribbonLevel": "Ribbon remaining"
-    }
+      "ribbonLevel": "Ribbon remaining",
+      "expiresAt": "Valid until {time}",
+      "noPrinter": "No printer reported yet",
+      "cardsRemaining": "Cards remaining",
+      "printerStatus": "Printer status",
+      "notReady": "Not ready",
+      "duplex": "Duplex",
+      "awaitingPairing": "Waiting for the print station to pair with the code.",
+      "repair": "New pairing code",
+      "subtitle": "Print stations that can print cards for this organisation",
+      "none": "No print stations yet. Add one and pair it with the 670PASS Print Agent.",
+      "revokeWarning": "{name} will be disconnected and can no longer print. Its unfinished jobs are cancelled."
+    },
+    "preview": "Print preview",
+    "previewHint": "This is the exact 300 DPI artwork that is sent to the printer.",
+    "retried": "A new print job was created.",
+    "noJobs": "No print jobs yet",
+    "priorityHigh": "High",
+    "priorityNormal": "Normal",
+    "priorityLow": "Low"
   },
   "verify": {
     "title": "Card Verification",
@@ -959,6 +981,10 @@
       "intro": "Here is your daily summary from 670PASS.",
       "expiringSection": "Cards expiring soon",
       "stockSection": "Low consumable stock"
+    },
+    "printFailed": {
+      "title": "Print job failed",
+      "body": "The card {serial} could not be printed: {error}"
     }
   },
   "pdf": {
@@ -1051,7 +1077,13 @@
     "roleSystemImmutable": "Built-in roles cannot be changed.",
     "roleInUse": "This role is still assigned to users.",
     "roleNameTaken": "A role with this code already exists.",
-    "roleEscalation": "You cannot grant permissions that you do not hold yourself."
+    "roleEscalation": "You cannot grant permissions that you do not hold yourself.",
+    "agentNotFound": "Print agent not found.",
+    "agentCapability": "The selected print agent does not support: {feature}.",
+    "printJobNotFound": "Print job not found.",
+    "jobNotCancellable": "This print job can no longer be cancelled.",
+    "jobNotRetryable": "Only failed print jobs can be retried.",
+    "assetLinkInvalid": "This download link is invalid or has expired."
   },
   "validation": {
     "required": "This field is required.",

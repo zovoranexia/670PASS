@@ -22,6 +22,8 @@ export class JwtAuthGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
+    // APP_GUARD also reaches WebSocket gateways; those authenticate in their handshake middleware
+    if (context.getType() !== 'http') return true;
     const targets = [context.getHandler(), context.getClass()];
     if (this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, targets)) return true;
 
@@ -49,6 +51,7 @@ export class PermissionsGuard implements CanActivate {
   constructor(private readonly reflector: Reflector) {}
 
   canActivate(context: ExecutionContext): boolean {
+    if (context.getType() !== 'http') return true;
     const required = this.reflector.getAllAndMerge<Permission[]>(PERMISSIONS_KEY, [
       context.getHandler(),
       context.getClass(),

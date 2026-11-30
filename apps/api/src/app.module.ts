@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { AuditModule } from './audit/audit.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { KvModule } from './common/kv/kv.module.js';
@@ -24,6 +24,8 @@ import { DashboardModule } from './dashboard/dashboard.module.js';
 import { ImportsModule } from './imports/imports.module.js';
 import { IntegrationsModule } from './integrations/integrations.module.js';
 import { ReportsModule } from './reports/reports.module.js';
+import { PrintModule } from './print/print.module.js';
+import { HttpOnlyThrottlerGuard } from './common/http/http-only-throttler.guard.js';
 
 @Module({
   imports: [
@@ -56,8 +58,9 @@ import { ReportsModule } from './reports/reports.module.js';
     DashboardModule,
     ReportsModule,
     UsersModule,
+    PrintModule,
   ],
   controllers: [HealthController],
-  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
+  providers: [{ provide: APP_GUARD, useClass: HttpOnlyThrottlerGuard }],
 })
 export class AppModule {}

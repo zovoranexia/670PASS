@@ -12,7 +12,7 @@ On-premise, white-label **ID Card Management System** for enterprises and govern
 apps/
   web/            Next.js backoffice, designer, capture studio, verifier      (Phase 4 done)
   api/            NestJS REST + WebSocket API, Prisma, BullMQ                 (Phases 2–3 done)
-  print-agent/    .NET 8 Windows service + tray app                           (Phase 5)
+  print-agent/    .NET 8 Windows service + tray app, WebSocket bridge         (Phase 5 done)
 packages/
   shared/         @670pass/shared — Zod schemas, enums, RBAC matrix, CR80 geometry, QR payloads
   i18n/           @670pass/i18n   — 4-language dictionaries, Asia/Dili date/number helpers
@@ -34,7 +34,7 @@ pnpm test
 pnpm format       # Prettier
 ```
 
-Running the web app against a local API is described in [apps/web/README.md](apps/web/README.md).
+Running the web app against a local API is described in [apps/web/README.md](apps/web/README.md). The Windows Print Agent (build, install, pairing, calibration) is described in [apps/print-agent/README.md](apps/print-agent/README.md).
 
 ## Status
 
@@ -44,7 +44,7 @@ Running the web app against a local API is described in [apps/web/README.md](app
 | 2     | Prisma schema, auth, RBAC guards, audit hash chain, licensing       | ✅ done |
 | 3     | API modules and integration connectors                              | ✅ done |
 | 4     | Web backoffice, capture studio, card designer, offline verifier PWA | ✅ done |
-| 5     | .NET 8 print agent                                                  | ⏳      |
+| 5     | .NET 8 print agent, Socket.IO bridge, 300 DPI server renderer       | ✅ done |
 | 6     | Ubuntu 26.04 deployment, hardening, docs                            | ⏳      |
 
 ## Conventions worth knowing
@@ -54,6 +54,8 @@ Running the web app against a local API is described in [apps/web/README.md](app
 - **Dates**: instants are UTC (`TIMESTAMPTZ`) and displayed in `Asia/Dili`. Calendar dates (card expiry/issue) are `YYYY-MM-DD` strings; a card is valid _through the end of its expiry day in Dili_.
 - **Card status transitions** live in `@670pass/shared` (`CARD_TRANSITIONS`) and are the single source of truth for API, UI and print agent.
 - **QR payloads never contain employee/member numbers.** Offline QR = `670P1.<payload>.<Ed25519 signature>`; signing inputs are domain-separated (QR, CRL, licence).
+
+- **Print bridge**: the API renders each card side server-side at exactly 1011 × 638 px / 300 DPI (the same layout maths as the designer preview), stores it encrypted, and hands the agent short-lived HMAC-signed download links plus a SHA-256 per image. Agents authenticate with a hashed token obtained by one-time pairing code; a card that was printed is never lost — the agent reports through a durable outbox and the server treats repeats as no-ops.
 
 ## Branding
 

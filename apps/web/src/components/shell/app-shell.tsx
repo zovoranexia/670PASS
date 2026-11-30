@@ -12,6 +12,7 @@ import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import type { BrandingDto } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { LiveUpdates } from '@/lib/live';
 import { NAV } from './nav';
 import { LanguageSwitcher, NotificationBell, ThemeToggle, UserMenu } from './topbar-widgets';
 
@@ -155,6 +156,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </DialogPrimitive.Root>
 
       <div className="flex min-w-0 flex-1 flex-col">
+        <LiveUpdates />
         <OfflineBanner />
         <header className="no-print sticky top-0 z-30 flex h-16 items-center gap-2 border-b bg-card/90 px-3 backdrop-blur sm:px-5">
           <Button

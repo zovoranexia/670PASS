@@ -347,6 +347,10 @@ export interface Messages {
       readonly PRINT_AGENT_REVOKED: string;
       readonly CONSUMABLE_ADJUSTED: string;
       readonly REPORT_EXPORTED: string;
+      readonly PRINT_AGENT_CREATED: string;
+      readonly PRINT_JOB_CREATED: string;
+      readonly PRINT_JOB_FAILED: string;
+      readonly PRINT_JOB_CANCELLED: string;
     };
     readonly dynamicField: {
       readonly fullName: string;
@@ -665,7 +669,25 @@ export interface Messages {
       readonly pairingInstructions: string;
       readonly revoke: string;
       readonly ribbonLevel: string;
+      readonly expiresAt: string;
+      readonly noPrinter: string;
+      readonly cardsRemaining: string;
+      readonly printerStatus: string;
+      readonly notReady: string;
+      readonly duplex: string;
+      readonly awaitingPairing: string;
+      readonly repair: string;
+      readonly subtitle: string;
+      readonly none: string;
+      readonly revokeWarning: string;
     };
+    readonly preview: string;
+    readonly previewHint: string;
+    readonly retried: string;
+    readonly noJobs: string;
+    readonly priorityHigh: string;
+    readonly priorityNormal: string;
+    readonly priorityLow: string;
   };
   readonly verify: {
     readonly title: string;
@@ -963,6 +985,10 @@ export interface Messages {
       readonly expiringSection: string;
       readonly stockSection: string;
     };
+    readonly printFailed: {
+      readonly title: string;
+      readonly body: string;
+    };
   };
   readonly pdf: {
     readonly handover: {
@@ -1055,6 +1081,12 @@ export interface Messages {
     readonly roleInUse: string;
     readonly roleNameTaken: string;
     readonly roleEscalation: string;
+    readonly agentNotFound: string;
+    readonly agentCapability: string;
+    readonly printJobNotFound: string;
+    readonly jobNotCancellable: string;
+    readonly jobNotRetryable: string;
+    readonly assetLinkInvalid: string;
   };
   readonly validation: {
     readonly required: string;

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>Pass670.PrintAgent.Service</RootNamespace>
+    <AssemblyName>Pass670.PrintAgent.Service</AssemblyName>
+    <OutputType>Exe</OutputType>
+    <UserSecretsId />
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Pass670.PrintAgent.Core\Pass670.PrintAgent.Core.csproj" />
+    <ProjectReference Include="..\Pass670.PrintAgent.Windows\Pass670.PrintAgent.Windows.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
