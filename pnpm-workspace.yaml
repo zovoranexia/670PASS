@@ -10,3 +10,4 @@ allowBuilds:
   '@swc/core': true
   '@scarf/scarf': false
   msgpackr-extract: false
+  "@parcel/watcher": false

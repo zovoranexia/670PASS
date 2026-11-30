@@ -77,11 +77,18 @@
     "updatedAt": "Atualiza ikus",
     "createdBy": "Kria husi",
     "unsavedChanges": "Ita-boot iha mudansa ne'ebé seidauk rai. Sai husi pájina ida-ne'e?",
-    "pageOf": "Pájina {page} husi {pages}",
+    "pageOf": "{page} husi {pages}",
     "showing": "Hatudu {from}–{to} husi {total}",
     "rowsPerPage": "Liña kada pájina",
     "itemsSelected": "{count} hili ona",
-    "somethingWentWrong": "Iha buat ruma ne'ebé la loos. Favór koko fali."
+    "somethingWentWrong": "Iha buat ruma ne'ebé la loos. Favór koko fali.",
+    "totalCount": "Total: {count}",
+    "theme": "Tema",
+    "themeLight": "Naroman",
+    "themeDark": "Nakukun",
+    "themeSystem": "Sistema",
+    "menu": "Menu",
+    "shownOnce": "Valór sira ne'e hatudu dala ida de'it. Kopia agora no rai ho seguru."
   },
   "nav": {
     "dashboard": "Painel Prinsipál",
@@ -189,7 +196,15 @@
       "verify_chain": "Verifika kadeia hash",
       "export": "Esporta",
       "upload": "Upload"
-    }
+    },
+    "title": "Knaar no Permisaun",
+    "subtitle": "Knaar sistema la bele muda. Kria knaar personalizadu atu kontrola di'ak liu.",
+    "add": "Knaar foun",
+    "system": "Sistema",
+    "systemReadOnly": "Knaar sistema la bele muda.",
+    "permissionsHint": "Hili permisaun sira ne'ebé knaar ne'e fó. Ita bele fó de'it permisaun ne'ebé ita rasik iha.",
+    "code": "Kódigu knaar",
+    "permissionCount": "Permisaun {count} husi {total}"
   },
   "enums": {
     "personCategory": {
@@ -380,13 +395,17 @@
       "slaExpired": "Ita-boot nia períodu apoiu remata ona iha {date}. Operasaun kontinua normál; renova atu simu atualizasaun.",
       "renew": "Renova lisensa",
       "profileUsage": "Perfil ativu {used} husi {max} uza ona",
-      "nearLimit": "Ita-boot besik ona limite perfil lisensiadu ({used} husi {max})."
+      "nearLimit": "Ita-boot besik ona limite perfil lisensiadu ({used} husi {max}).",
+      "invalid": "La iha lisensa válidu ne'ebé instala ona. Funsaun balun limitadu to'o upload ficheiru lisensa.",
+      "evaluation": "Modu avaliasaun: limitadu ba perfil ativu {max}. Upload ficheiru lisensa atu hasai limite."
     },
     "alerts": {
       "title": "Alerta sira",
       "none": "La iha alerta — buat hotu di'ak.",
       "expiringCards": "Karta {count} sei remata iha loron {days} nia laran",
-      "lowStockItem": "{item} besik hotu ona (sobra {quantity})"
+      "lowStockItem": "{item} besik hotu ona (sobra {quantity})",
+      "lowStockSummary": "Item konsumíveis {count} iha estoke ki'ik",
+      "pendingApprovals": "Kartaun {count} hein aprovasaun"
     }
   },
   "persons": {
@@ -442,7 +461,9 @@
     "signatureClear": "Hamoos asinatura",
     "signatureUndo": "Hamoos liña ikus",
     "signatureEmpty": "Favór asina uluk.",
-    "mediaSaved": "Foto no asinatura rai ona"
+    "mediaSaved": "Foto no asinatura rai ona",
+    "invalidImage": "Ficheiru ne'e la bele lee hanesan imajen.",
+    "signatureSave": "Rai asinatura"
   },
   "cards": {
     "title": "Karta Identidade",
@@ -478,14 +499,19 @@
       "uploadProof": "Upload prova entrega",
       "markIssued": "Marka hanesan entrega ona",
       "issued": "Karta marka ona hanesan entrega",
-      "receipt": "Resibu entrega"
+      "receipt": "Resibu entrega",
+      "signatureCaptured": "Asinatura simu-na'in rai ona"
     },
     "eid": {
       "title": "ID Digitál",
       "description": "Pase digitál ba telemovel ho kódigu QR direta.",
       "export": "Esporta ID digitál",
       "liveQr": "Kódigu QR direta"
-    }
+    },
+    "created": "Kartaun kria ona nu'udar rascunho",
+    "expiryHint": "Husik mamuk atu uza períodu validade padraun.",
+    "expiringWithin": "Remata iha loron {days} laran",
+    "sameTemplate": "Modelu hanesan ho kartaun anterior"
   },
   "approvals": {
     "title": "Fila Aprovasaun",
@@ -545,7 +571,64 @@
     "category": "Aplika ba kategoria",
     "exportPng": "Esporta PNG 300 DPI",
     "sampleData": "Vizualiza ho dadus ezemplu",
-    "outsideSafeZone": "Elementu ida-ne'e sai husi zona seguru."
+    "outsideSafeZone": "Elementu ida-ne'e sai husi zona seguru.",
+    "allCategories": "Kategoria hotu-hotu",
+    "subtitle": "Kria no edita modelu kartaun CR80 (oin no kotuk)",
+    "newTemplate": "Modelu foun",
+    "noTemplates": "Seidauk iha modelu kartaun",
+    "templates": "Modelu sira",
+    "fit": "Ajusta",
+    "unsaved": "Mudansa seidauk rai",
+    "addElement": "Aumenta elementu",
+    "grid": "Grelha",
+    "uvHint": "Kamada seguransa UV (opsionál) imprime ho tinta UV atu kartaun malu falsifika.",
+    "uvEnable": "Ativa kamada UV",
+    "active": "Ativu",
+    "uvRemove": "Hasai kamada UV",
+    "show": "Hatudu",
+    "width": "Luan",
+    "height": "Aas",
+    "text": "Testu",
+    "insertField": "Tama kampu",
+    "fontWeight": "Todan letra",
+    "letterSpacing": "Espasu letra",
+    "alignLeft": "Karuk",
+    "alignCenter": "Sentru",
+    "alignRight": "Loos",
+    "verticalAlign": "Alinhamentu vertikál",
+    "alignTop": "Leten",
+    "alignMiddle": "Klaran",
+    "alignBottom": "Kraik",
+    "italic": "Italiku",
+    "uppercase": "Letra boot hotu",
+    "autoShrink": "Hamenus testu automátiku atu hatama",
+    "fitContain": "Hatama laran",
+    "fitCover": "Taka área",
+    "fitStretch": "Estika",
+    "replaceImage": "Troka imajen",
+    "shape": "Forma",
+    "shapeRoundedRect": "Retánguru kuinas round",
+    "shapeRect": "Retánguru",
+    "shapeCircle": "Sírkulu / elipse",
+    "shapeLine": "Liña",
+    "cornerRadius": "Raiu kuinas",
+    "borderWidth": "Luan fronteira",
+    "borderColor": "Kór fronteira",
+    "errorCorrection": "Korresaun sala",
+    "quietZone": "Zona kalmu (módulu)",
+    "foreground": "Kór oin",
+    "background": "Fundu",
+    "barcodeValue": "Valór kódigu barra",
+    "showText": "Hatudu testu",
+    "fill": "Enxe",
+    "stroke": "Kontornu",
+    "backgroundColor": "Kór fundu",
+    "backgroundImage": "Imajen fundu",
+    "clearImage": "Hasai imajen",
+    "selectLayerHint": "Hili elementu ida iha kartaun atu muda nia propriedade.",
+    "copy": "kópia",
+    "default": "Padraun",
+    "inactive": "Inativu"
   },
   "print": {
     "queueTitle": "Fila Impresaun",
@@ -598,7 +681,15 @@
     "crlUpdated": "Lista revogasaun atualiza {time}",
     "crlStale": "Lista revogasaun seidauk atualiza durante loron {days}. Konekta ba rede atu atualiza.",
     "scanAgain": "Scan karta seluk",
-    "unsupportedCode": "Ida-ne'e laos karta 670PASS."
+    "unsupportedCode": "Ida-ne'e laos karta 670PASS.",
+    "openScanner": "Loke skaner offline",
+    "unknownKey": "Xave asinatura kartaun ne'e la rai iha aparelhu ida-ne'e. Konekta ba rede no atualiza lista revogasaun.",
+    "crlMissing": "La iha lista revogasaun ne'ebé rai. Kartaun ne'e autentiku, maibé la bele deteta kartaun revogadu bainhira offline.",
+    "signInRequired": "Tama ho konta verifikadór atu hatene kódigu ne'e.",
+    "networkRequired": "Kódigu ne'e bele verifika de'it bainhira konekta ba rede.",
+    "check": "Verifika",
+    "syncFailed": "Atualizasaun falla",
+    "updateCrl": "Atualiza lista revogasaun"
   },
   "consumables": {
     "title": "Material Konsumu",
@@ -614,7 +705,11 @@
     "balance": "Saldu",
     "autoDeducted": "Hamenus automatikamente depois impresaun ida-idak ne'ebé susesu.",
     "unitCost": "Folin unitáriu (USD)",
-    "usageReport": "Uzu material konsumu"
+    "usageReport": "Uzu material konsumu",
+    "add": "Aumenta item",
+    "perCard": "Uza ba kartaun ida",
+    "perCardHint": "Hamenus automátiku ba kartaun ida-idak ne'ebé imprime (0 = manuál de'it).",
+    "changeHint": "Uza númeru negativu atu hasai estoke."
   },
   "integrations": {
     "title": "Integrasaun",
@@ -663,6 +758,73 @@
       "created": "Kria",
       "updated": "Atualiza",
       "failed": "Falla"
+    },
+    "ui": {
+      "title": "Integrasaun",
+      "import": "Importa",
+      "ldap": "LDAP / AD",
+      "api": "Xave API",
+      "syncLog": "Istória sinkronizasaun",
+      "importDone": "Importasaun remata ona.",
+      "importPeople": "Importa funsionáriu no membru",
+      "importHint": "Upload ficheiru CSV ka Excel. Verifika uluk; la rai saida de'it to'o ita konfirma.",
+      "templateXlsx": "Download modelu Excel",
+      "templateCsv": "Download modelu CSV",
+      "chooseFile": "Hili ficheiru CSV / Excel",
+      "updateExisting": "Atualiza perfil ne'ebé iha ona",
+      "validate": "Valida ficheiru",
+      "dryRunNotice": "Validasaun de'it — seidauk muda dadus ruma.",
+      "total": "Liña",
+      "created": "Kria",
+      "updated": "Atualiza",
+      "unchanged": "La muda",
+      "skipped": "Halai",
+      "failed": "Falla",
+      "duplicatesInFile": "Númeru funsionáriu {count} dupla iha ficheiru",
+      "line": "Liña",
+      "result": "Rezultadu",
+      "details": "Detalle",
+      "commit": "Importa liña válidu sira",
+      "importPhotos": "Importa foto (ZIP)",
+      "photosHint": "Ficheiru ZIP ho imajen ida ba ema ida, naran tuir númeru funsionáriu, ez. E-001.jpg ka E-001.png.",
+      "chooseZip": "Hili ficheiru ZIP",
+      "files": "Ficheiru",
+      "matched": "Hanesan",
+      "unmatched": "La hanesan",
+      "photosApplied": "Foto {count} importa ona.",
+      "apiKeysHint": "Sistema externu (RH, CRM) uza xave API no asinatura HMAC-SHA256 atu haruka dadus funsionáriu. Xave no segredu hatudu dala ida de'it.",
+      "newKey": "Xave API foun",
+      "prefix": "Prefiksu",
+      "scopes": "Permisaun",
+      "lastUsed": "Uza dikluk",
+      "revoked": "Revoga ona",
+      "revoke": "Revoga",
+      "keyCreatedHint": "Rai xave no segredu asinatura ho seguru. La bele hetan fali.",
+      "dryRun": "Teste",
+      "fetched": "Hetan",
+      "suspended": "Suspende",
+      "safetyBrake": "Travaun seguransa: ema barak liu sei suspende, entaun la suspende ema ida. Verifika diretóriu no filtru.",
+      "connectionOk": "Konesaun susesu (hetan entrada {count})",
+      "ldapHint": "Sinkroniza funsionáriu husi Active Directory / LDAP. Password bind rai ho enkriptasaun no la hatudu tan.",
+      "host": "Hosts servidór",
+      "port": "Porta",
+      "verifyCertificate": "Verifika sertifikadu servidór",
+      "bindPassword": "Password bind",
+      "schedule": "Orariu (cron)",
+      "scheduleHint": "ez. 0 2 * * * = loron-loron iha 02:00 (Asia/Dili)",
+      "userFilter": "Filtru uza-na'in",
+      "attributeMapping": "Mapa atributu",
+      "syncBehaviour": "Komportamentu sinkronizasaun",
+      "defaultCategory": "Kategoria padraun",
+      "missingPolicy": "Ema ne'ebé la iha iha diretóriu",
+      "missingSuspendHint": "Suspende ema sei revoga automátiku sira-nia kartaun ativu.",
+      "missingIgnore": "Husik hanesan",
+      "missingSuspend": "Suspende (revoga kartaun)",
+      "autoDepartments": "Kria automátiku departamentu ne'ebé falta",
+      "enabledSchedule": "Ativa sinkronizasaun ho orariu",
+      "testConnection": "Teste konesaun",
+      "dryRunSync": "Haree uluk sinkronizasaun (teste)",
+      "runSync": "Sinkroniza agora"
     }
   },
   "license": {
@@ -679,7 +841,8 @@
     "usedProfiles": "Perfil ativu uza ona",
     "features": "Funsionalidade lisensiadu",
     "lastVerified": "Verifika ikus",
-    "invalidFile": "Fitxeiru lisensa la válidu ka la emite ba servidór ida-ne'e."
+    "invalidFile": "Fitxeiru lisensa la válidu ka la emite ba servidór ida-ne'e.",
+    "evaluation": "Modu avaliasaun (la iha lisensa instala)"
   },
   "settings": {
     "title": "Konfigurasaun Sistema",
@@ -705,7 +868,10 @@
     "workflow": "Fluxu servisu",
     "strictMakerChecker": "Aplika maker-checker estritu",
     "strictMakerCheckerHelp": "Se ativa, ema ida la bele aprova karta ne'ebé nia rasik kria.",
-    "saved": "Konfigurasaun rai ona"
+    "saved": "Konfigurasaun rai ona",
+    "verificationHelp": "Oinsá verifika kódigu QR iha kartaun ida-idak.",
+    "verificationBaseUrl": "URL báziku verifikasaun",
+    "keyConfigured": "Xave konfigura ona. Husik mamuk atu mantén."
   },
   "audit": {
     "title": "Rejistu Auditoria",
@@ -721,7 +887,8 @@
     "verifyChain": "Verifika integridade kadeia",
     "verifying": "Verifika hela…",
     "chainValid": "Kadeia hash sei kompletu: rejistu {count} verifika ona.",
-    "chainBroken": "Kadeia hash kotu iha rejistu nu. {sequence}. Log auditoria bele hetan manipulasaun."
+    "chainBroken": "Kadeia hash kotu iha rejistu nu. {sequence}. Log auditoria bele hetan manipulasaun.",
+    "recordsChecked": "Rejistu {count} verifika ona"
   },
   "reports": {
     "title": "Relatóriu sira",
@@ -732,7 +899,9 @@
     "exportCsv": "Esporta CSV",
     "exportPdf": "Esporta PDF",
     "generatedAt": "Kria iha {time}",
-    "period": "Períodu"
+    "period": "Períodu",
+    "subtitle": "Esporta relatóriu CSV. Esportasaun ida-idak rejistu iha rejistu auditoria.",
+    "auditedNote": "Esportasaun audita no inklui de'it períodu ne'ebé hili."
   },
   "users": {
     "title": "Uza-na'in sira",
@@ -744,7 +913,15 @@
     "language": "Lian preferidu",
     "lastLogin": "Tama ikus",
     "mfa": "Autentikasaun faktór rua",
-    "resetPassword": "Hahú fali liafuan-pase"
+    "resetPassword": "Hahú fali liafuan-pase",
+    "temporaryPassword": "Password temporáriu",
+    "temporaryPasswordHint": "Uza-na'in tenke hili password foun bainhira tama dahuluk.",
+    "createHint": "Password temporáriu kria no hatudu dala ida de'it.",
+    "mustChange": "Tenke troka password",
+    "resetMfa": "Reset autentikasaun dala rua",
+    "unlock": "Loke konta",
+    "deactivate": "Dezativa",
+    "activate": "Ativa"
   },
   "departments": {
     "title": "Departamentu sira",
@@ -864,7 +1041,17 @@
     "integrationNotConfigured": "Integrasaun ida-ne'e seidauk konfigura.",
     "syncRunning": "Sinkronizasaun ida sei halo hela.",
     "ldapMissingEmployeeNo": "Entrada direktóriu la iha númeru funsionáriu.",
-    "ldapSafetyBrake": "Ema barak liu lakon husi direktóriu; suspensaun la halo ba prevensaun."
+    "ldapSafetyBrake": "Ema barak liu lakon husi direktóriu; suspensaun la halo ba prevensaun.",
+    "userNotFound": "La hetan uza-na'in.",
+    "duplicateUsername": "Naran uza-na'in ida-ne'e uza ona.",
+    "duplicateEmail": "Enderesu email ida-ne'e uza ona.",
+    "lastSuperAdmin": "Tenke iha Super Administradór ativu ida ka liu.",
+    "cannotDeactivateSelf": "Ita-boot labele dezativa Ita-boot nia konta rasik.",
+    "roleNotFound": "La hetan knaar.",
+    "roleSystemImmutable": "Knaar integradu sira labele muda.",
+    "roleInUse": "Knaar ida-ne'e sei atribui ba uza-na'in sira.",
+    "roleNameTaken": "Knaar ho kódigu ida-ne'e eziste ona.",
+    "roleEscalation": "Ita-boot labele fó permisaun ne'ebé Ita-boot rasik la iha."
   },
   "validation": {
     "required": "Kampu ida-ne'e obrigatóriu.",
@@ -899,5 +1086,19 @@
     "invalidPairingCode": "Hatama kódigu ligasaun ho formatu XXXX-XXXX-XXXX.",
     "duplicateLayerId": "Identifikadór kamada tenke úniku.",
     "invalidUrl": "Hatama enderesu web ne'ebé válidu (https://…)."
+  },
+  "profile": {
+    "account": "Konta",
+    "security": "Seguransa",
+    "mfa": "Autentikasaun dala rua",
+    "on": "Aktivu",
+    "off": "Inativu",
+    "mfaDescription": "Proteje ita-nia konta ho kódigu úniku husi aplikasaun autentikadór bainhira ita tama.",
+    "mfaScan": "Skan kódigu QR ho aplikasaun autentikadór, depois hatama kódigu dígitu 6 ne'ebé mosu.",
+    "mfaQrAlt": "Kódigu QR ba aplikasaun autentikadór",
+    "mfaManualKey": "Ka hatama xave ida ne'e ho liman",
+    "mfaVerify": "Verifika no ativa",
+    "mfaDisable": "Dezativa autentikasaun dala rua",
+    "mfaDisableHint": "Hatama ita-nia password no kódigu atuál atu konfirma."
   }
 }

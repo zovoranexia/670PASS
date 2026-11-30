@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="670Pass - ID Card Management System">
+  <title>670Pass</title>
+  <rect width="120" height="120" rx="28" fill="#F8FAFC"/>
+  <rect x="20" y="28" width="80" height="58" rx="10" fill="#0B4F5C"/>
+  <rect x="50" y="34" width="20" height="5" rx="2.5" fill="#F8FAFC"/>
+  <circle cx="41" cy="55" r="8.5" fill="#F8FAFC"/>
+  <path d="M27 78 C27 68 34 65 41 65 C48 65 55 68 55 78 Z" fill="#F8FAFC"/>
+  <rect x="62" y="52" width="26" height="5" rx="2.5" fill="#F8FAFC"/>
+  <rect x="62" y="63" width="16" height="5" rx="2.5" fill="#6FA0AA"/>
+  <circle cx="92" cy="88" r="17" fill="#E6511A" stroke="#F8FAFC" stroke-width="5"/>
+  <path d="M84 88 L90 94 L100 82" fill="none" stroke="#F8FAFC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

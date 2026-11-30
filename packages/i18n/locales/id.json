@@ -77,11 +77,18 @@
     "updatedAt": "Terakhir diperbarui",
     "createdBy": "Dibuat oleh",
     "unsavedChanges": "Ada perubahan yang belum disimpan. Tetap tinggalkan halaman ini?",
-    "pageOf": "Halaman {page} dari {pages}",
+    "pageOf": "{page} / {pages}",
     "showing": "Menampilkan {from}–{to} dari {total}",
     "rowsPerPage": "Baris per halaman",
     "itemsSelected": "{count} dipilih",
-    "somethingWentWrong": "Terjadi kesalahan. Silakan coba lagi."
+    "somethingWentWrong": "Terjadi kesalahan. Silakan coba lagi.",
+    "totalCount": "Total {count}",
+    "theme": "Tema",
+    "themeLight": "Terang",
+    "themeDark": "Gelap",
+    "themeSystem": "Sistem",
+    "menu": "Menu",
+    "shownOnce": "Nilai ini hanya ditampilkan sekali. Salin sekarang dan simpan dengan aman."
   },
   "nav": {
     "dashboard": "Dasbor",
@@ -189,7 +196,15 @@
       "verify_chain": "Verifikasi rantai hash",
       "export": "Ekspor",
       "upload": "Unggah"
-    }
+    },
+    "title": "Peran & Izin",
+    "subtitle": "Peran sistem bersifat tetap. Buat peran khusus untuk kontrol yang lebih rinci.",
+    "add": "Peran baru",
+    "system": "Sistem",
+    "systemReadOnly": "Peran sistem tidak dapat diubah.",
+    "permissionsHint": "Pilih izin yang diberikan peran ini. Anda hanya dapat memberikan izin yang Anda miliki sendiri.",
+    "code": "Kode peran",
+    "permissionCount": "{count} dari {total} izin"
   },
   "enums": {
     "personCategory": {
@@ -380,13 +395,17 @@
       "slaExpired": "Masa dukungan Anda berakhir pada {date}. Operasional tetap berjalan normal; perpanjang untuk menerima pembaruan.",
       "renew": "Perpanjang lisensi",
       "profileUsage": "{used} dari {max} profil aktif terpakai",
-      "nearLimit": "Anda mendekati batas profil berlisensi ({used} dari {max})."
+      "nearLimit": "Anda mendekati batas profil berlisensi ({used} dari {max}).",
+      "invalid": "Tidak ada lisensi valid yang terpasang. Beberapa fungsi dibatasi sampai file lisensi diunggah.",
+      "evaluation": "Mode evaluasi: dibatasi {max} profil aktif. Unggah file lisensi untuk menghapus batas."
     },
     "alerts": {
       "title": "Peringatan",
       "none": "Tidak ada peringatan — semuanya baik.",
       "expiringCards": "{count} kartu kedaluwarsa dalam {days} hari",
-      "lowStockItem": "{item} hampir habis (sisa {quantity})"
+      "lowStockItem": "{item} hampir habis (sisa {quantity})",
+      "lowStockSummary": "{count} item bahan habis pakai hampir habis",
+      "pendingApprovals": "{count} kartu menunggu persetujuan"
     }
   },
   "persons": {
@@ -442,7 +461,9 @@
     "signatureClear": "Hapus tanda tangan",
     "signatureUndo": "Urungkan goresan",
     "signatureEmpty": "Silakan bubuhkan tanda tangan terlebih dahulu.",
-    "mediaSaved": "Foto dan tanda tangan disimpan"
+    "mediaSaved": "Foto dan tanda tangan disimpan",
+    "invalidImage": "File ini tidak dapat dibaca sebagai gambar.",
+    "signatureSave": "Simpan tanda tangan"
   },
   "cards": {
     "title": "Kartu Identitas",
@@ -478,14 +499,19 @@
       "uploadProof": "Unggah bukti serah terima",
       "markIssued": "Tandai sudah diserahkan",
       "issued": "Kartu ditandai sudah diserahkan",
-      "receipt": "Tanda terima serah terima"
+      "receipt": "Tanda terima serah terima",
+      "signatureCaptured": "Tanda tangan penerima telah direkam"
     },
     "eid": {
       "title": "Identitas Digital",
       "description": "Kartu digital ramah seluler dengan kode QR langsung.",
       "export": "Ekspor identitas digital",
       "liveQr": "Kode QR langsung"
-    }
+    },
+    "created": "Kartu dibuat sebagai draf",
+    "expiryHint": "Kosongkan untuk memakai masa berlaku default.",
+    "expiringWithin": "Berakhir dalam {days} hari",
+    "sameTemplate": "Templat yang sama dengan kartu sebelumnya"
   },
   "approvals": {
     "title": "Antrean Persetujuan",
@@ -545,7 +571,64 @@
     "category": "Berlaku untuk kategori",
     "exportPng": "Ekspor PNG 300 DPI",
     "sampleData": "Pratinjau dengan data contoh",
-    "outsideSafeZone": "Elemen ini melewati area aman."
+    "outsideSafeZone": "Elemen ini melewati area aman.",
+    "allCategories": "Semua kategori",
+    "subtitle": "Buat dan edit templat kartu CR80 (depan dan belakang)",
+    "newTemplate": "Templat baru",
+    "noTemplates": "Belum ada templat kartu",
+    "templates": "Templat",
+    "fit": "Sesuaikan",
+    "unsaved": "Perubahan belum disimpan",
+    "addElement": "Tambah elemen",
+    "grid": "Kisi",
+    "uvHint": "Lapisan keamanan UV (opsional) dicetak dengan tinta UV agar kartu lebih sulit dipalsukan.",
+    "uvEnable": "Aktifkan lapisan UV",
+    "active": "Aktif",
+    "uvRemove": "Hapus lapisan UV",
+    "show": "Tampilkan",
+    "width": "Lebar",
+    "height": "Tinggi",
+    "text": "Teks",
+    "insertField": "Sisipkan kolom",
+    "fontWeight": "Ketebalan huruf",
+    "letterSpacing": "Jarak huruf",
+    "alignLeft": "Kiri",
+    "alignCenter": "Tengah",
+    "alignRight": "Kanan",
+    "verticalAlign": "Perataan vertikal",
+    "alignTop": "Atas",
+    "alignMiddle": "Tengah",
+    "alignBottom": "Bawah",
+    "italic": "Miring",
+    "uppercase": "Huruf kapital",
+    "autoShrink": "Kecilkan teks otomatis agar muat",
+    "fitContain": "Muat",
+    "fitCover": "Penuhi",
+    "fitStretch": "Regangkan",
+    "replaceImage": "Ganti gambar",
+    "shape": "Bentuk",
+    "shapeRoundedRect": "Persegi panjang sudut bulat",
+    "shapeRect": "Persegi panjang",
+    "shapeCircle": "Lingkaran / elips",
+    "shapeLine": "Garis",
+    "cornerRadius": "Radius sudut",
+    "borderWidth": "Tebal garis tepi",
+    "borderColor": "Warna garis tepi",
+    "errorCorrection": "Koreksi kesalahan",
+    "quietZone": "Zona hening (modul)",
+    "foreground": "Warna depan",
+    "background": "Latar",
+    "barcodeValue": "Nilai barcode",
+    "showText": "Tampilkan teks",
+    "fill": "Isian",
+    "stroke": "Garis tepi",
+    "backgroundColor": "Warna latar",
+    "backgroundImage": "Gambar latar",
+    "clearImage": "Hapus gambar",
+    "selectLayerHint": "Pilih elemen pada kartu untuk mengubah propertinya.",
+    "copy": "salinan",
+    "default": "Default",
+    "inactive": "Nonaktif"
   },
   "print": {
     "queueTitle": "Antrean Cetak",
@@ -598,7 +681,15 @@
     "crlUpdated": "Daftar pencabutan diperbarui {time}",
     "crlStale": "Daftar pencabutan belum diperbarui selama {days} hari. Hubungkan ke jaringan untuk memperbaruinya.",
     "scanAgain": "Pindai kartu lain",
-    "unsupportedCode": "Ini bukan kartu 670PASS."
+    "unsupportedCode": "Ini bukan kartu 670PASS.",
+    "openScanner": "Buka pemindai offline",
+    "unknownKey": "Kunci penandatanganan kartu ini belum tersimpan di perangkat ini. Hubungkan ke jaringan dan perbarui daftar pencabutan.",
+    "crlMissing": "Tidak ada daftar pencabutan yang tersimpan. Kartu ini asli, tetapi kartu yang dicabut tidak dapat dideteksi saat offline.",
+    "signInRequired": "Masuk dengan akun verifikator untuk memeriksa kode ini.",
+    "networkRequired": "Kode ini hanya dapat diperiksa saat terhubung ke jaringan.",
+    "check": "Verifikasi",
+    "syncFailed": "Pembaruan gagal",
+    "updateCrl": "Perbarui daftar pencabutan"
   },
   "consumables": {
     "title": "Bahan Habis Pakai",
@@ -614,7 +705,11 @@
     "balance": "Saldo",
     "autoDeducted": "Dikurangi otomatis setelah setiap pencetakan berhasil.",
     "unitCost": "Harga satuan (USD)",
-    "usageReport": "Pemakaian bahan habis pakai"
+    "usageReport": "Pemakaian bahan habis pakai",
+    "add": "Tambah item",
+    "perCard": "Dipakai per kartu",
+    "perCardHint": "Dikurangi otomatis untuk setiap kartu yang dicetak (0 = manual saja).",
+    "changeHint": "Gunakan angka negatif untuk mengurangi stok."
   },
   "integrations": {
     "title": "Integrasi",
@@ -663,6 +758,73 @@
       "created": "Dibuat",
       "updated": "Diperbarui",
       "failed": "Gagal"
+    },
+    "ui": {
+      "title": "Integrasi",
+      "import": "Impor",
+      "ldap": "LDAP / AD",
+      "api": "Kunci API",
+      "syncLog": "Riwayat sinkronisasi",
+      "importDone": "Impor selesai.",
+      "importPeople": "Impor pegawai & anggota",
+      "importHint": "Unggah file CSV atau Excel. File divalidasi dahulu; tidak ada yang disimpan sampai Anda mengonfirmasi.",
+      "templateXlsx": "Unduh templat Excel",
+      "templateCsv": "Unduh templat CSV",
+      "chooseFile": "Pilih file CSV / Excel",
+      "updateExisting": "Perbarui profil yang sudah ada",
+      "validate": "Validasi file",
+      "dryRunNotice": "Hanya validasi — belum ada data yang diubah.",
+      "total": "Baris",
+      "created": "Dibuat",
+      "updated": "Diperbarui",
+      "unchanged": "Tidak berubah",
+      "skipped": "Dilewati",
+      "failed": "Gagal",
+      "duplicatesInFile": "{count} nomor pegawai ganda dalam file",
+      "line": "Baris",
+      "result": "Hasil",
+      "details": "Detail",
+      "commit": "Impor baris yang valid",
+      "importPhotos": "Impor foto (ZIP)",
+      "photosHint": "File ZIP dengan satu gambar per orang, diberi nama sesuai nomor pegawai, mis. E-001.jpg atau E-001.png.",
+      "chooseZip": "Pilih file ZIP",
+      "files": "File",
+      "matched": "Cocok",
+      "unmatched": "Tidak cocok",
+      "photosApplied": "{count} foto diimpor.",
+      "apiKeysHint": "Sistem eksternal (SDM, CRM) memakai kunci API dan tanda tangan HMAC-SHA256 untuk mengirim data pegawai. Kunci dan rahasia hanya ditampilkan sekali.",
+      "newKey": "Kunci API baru",
+      "prefix": "Awalan",
+      "scopes": "Izin",
+      "lastUsed": "Terakhir dipakai",
+      "revoked": "Dicabut",
+      "revoke": "Cabut",
+      "keyCreatedHint": "Simpan kunci dan rahasia tanda tangan dengan aman. Keduanya tidak dapat diambil kembali.",
+      "dryRun": "Simulasi",
+      "fetched": "Diambil",
+      "suspended": "Ditangguhkan",
+      "safetyBrake": "Rem pengaman: terlalu banyak orang akan ditangguhkan, sehingga tidak ada yang ditangguhkan. Periksa direktori dan filter.",
+      "connectionOk": "Koneksi berhasil ({count} entri ditemukan)",
+      "ldapHint": "Sinkronkan pegawai dari Active Directory / LDAP. Kata sandi bind disimpan terenkripsi dan tidak pernah ditampilkan lagi.",
+      "host": "Host server",
+      "port": "Port",
+      "verifyCertificate": "Verifikasi sertifikat server",
+      "bindPassword": "Kata sandi bind",
+      "schedule": "Jadwal (cron)",
+      "scheduleHint": "mis. 0 2 * * * = setiap hari pukul 02.00 (Asia/Dili)",
+      "userFilter": "Filter pengguna",
+      "attributeMapping": "Pemetaan atribut",
+      "syncBehaviour": "Perilaku sinkronisasi",
+      "defaultCategory": "Kategori default",
+      "missingPolicy": "Orang yang tidak ada di direktori",
+      "missingSuspendHint": "Menangguhkan orang otomatis mencabut kartu aktif mereka.",
+      "missingIgnore": "Biarkan apa adanya",
+      "missingSuspend": "Tangguhkan (mencabut kartu)",
+      "autoDepartments": "Buat departemen yang belum ada secara otomatis",
+      "enabledSchedule": "Aktifkan sinkronisasi terjadwal",
+      "testConnection": "Uji koneksi",
+      "dryRunSync": "Pratinjau sinkronisasi (simulasi)",
+      "runSync": "Sinkronkan sekarang"
     }
   },
   "license": {
@@ -679,7 +841,8 @@
     "usedProfiles": "Profil aktif terpakai",
     "features": "Fitur berlisensi",
     "lastVerified": "Terakhir diverifikasi",
-    "invalidFile": "Berkas lisensi tidak valid atau tidak diterbitkan untuk server ini."
+    "invalidFile": "Berkas lisensi tidak valid atau tidak diterbitkan untuk server ini.",
+    "evaluation": "Mode evaluasi (belum ada lisensi terpasang)"
   },
   "settings": {
     "title": "Pengaturan Sistem",
@@ -705,7 +868,10 @@
     "workflow": "Alur kerja",
     "strictMakerChecker": "Terapkan maker-checker ketat",
     "strictMakerCheckerHelp": "Jika aktif, tidak ada yang dapat menyetujui kartu yang dibuatnya sendiri.",
-    "saved": "Pengaturan disimpan"
+    "saved": "Pengaturan disimpan",
+    "verificationHelp": "Cara kode QR pada setiap kartu diverifikasi.",
+    "verificationBaseUrl": "URL dasar verifikasi",
+    "keyConfigured": "Kunci sudah dikonfigurasi. Kosongkan untuk mempertahankannya."
   },
   "audit": {
     "title": "Jejak Audit",
@@ -721,7 +887,8 @@
     "verifyChain": "Verifikasi integritas rantai",
     "verifying": "Memverifikasi…",
     "chainValid": "Rantai hash utuh: {count} catatan terverifikasi.",
-    "chainBroken": "Rantai hash terputus pada catatan no. {sequence}. Log audit mungkin telah dimanipulasi."
+    "chainBroken": "Rantai hash terputus pada catatan no. {sequence}. Log audit mungkin telah dimanipulasi.",
+    "recordsChecked": "{count} catatan diperiksa"
   },
   "reports": {
     "title": "Laporan",
@@ -732,7 +899,9 @@
     "exportCsv": "Ekspor CSV",
     "exportPdf": "Ekspor PDF",
     "generatedAt": "Dibuat pada {time}",
-    "period": "Periode"
+    "period": "Periode",
+    "subtitle": "Ekspor laporan CSV. Setiap ekspor dicatat dalam jejak audit.",
+    "auditedNote": "Ekspor diaudit dan hanya berisi periode yang dipilih."
   },
   "users": {
     "title": "Pengguna",
@@ -744,7 +913,15 @@
     "language": "Bahasa pilihan",
     "lastLogin": "Masuk terakhir",
     "mfa": "Autentikasi dua faktor",
-    "resetPassword": "Setel ulang kata sandi"
+    "resetPassword": "Setel ulang kata sandi",
+    "temporaryPassword": "Kata sandi sementara",
+    "temporaryPasswordHint": "Pengguna harus memilih kata sandi baru saat masuk pertama kali.",
+    "createHint": "Kata sandi sementara dibuat dan ditampilkan sekali saja.",
+    "mustChange": "Harus ganti kata sandi",
+    "resetMfa": "Reset autentikasi dua faktor",
+    "unlock": "Buka kunci akun",
+    "deactivate": "Nonaktifkan",
+    "activate": "Aktifkan"
   },
   "departments": {
     "title": "Departemen",
@@ -864,7 +1041,17 @@
     "integrationNotConfigured": "Integrasi ini belum dikonfigurasi.",
     "syncRunning": "Sinkronisasi sedang berjalan.",
     "ldapMissingEmployeeNo": "Entri direktori tidak memiliki nomor pegawai.",
-    "ldapSafetyBrake": "Terlalu banyak orang yang hilang dari direktori; penangguhan dilewati sebagai tindakan pencegahan."
+    "ldapSafetyBrake": "Terlalu banyak orang yang hilang dari direktori; penangguhan dilewati sebagai tindakan pencegahan.",
+    "userNotFound": "Pengguna tidak ditemukan.",
+    "duplicateUsername": "Nama pengguna ini sudah dipakai.",
+    "duplicateEmail": "Alamat email ini sudah digunakan.",
+    "lastSuperAdmin": "Setidaknya satu Administrator Utama aktif harus tetap ada.",
+    "cannotDeactivateSelf": "Anda tidak dapat menonaktifkan akun Anda sendiri.",
+    "roleNotFound": "Peran tidak ditemukan.",
+    "roleSystemImmutable": "Peran bawaan tidak dapat diubah.",
+    "roleInUse": "Peran ini masih ditetapkan kepada pengguna.",
+    "roleNameTaken": "Peran dengan kode ini sudah ada.",
+    "roleEscalation": "Anda tidak dapat memberikan izin yang tidak Anda miliki."
   },
   "validation": {
     "required": "Isian ini wajib diisi.",
@@ -899,5 +1086,19 @@
     "invalidPairingCode": "Masukkan kode pemasangan dengan format XXXX-XXXX-XXXX.",
     "duplicateLayerId": "Pengenal lapisan harus unik.",
     "invalidUrl": "Masukkan alamat web yang valid (https://…)."
+  },
+  "profile": {
+    "account": "Akun",
+    "security": "Keamanan",
+    "mfa": "Autentikasi dua faktor",
+    "on": "Aktif",
+    "off": "Nonaktif",
+    "mfaDescription": "Lindungi akun Anda dengan kode sekali pakai dari aplikasi autentikator setiap kali masuk.",
+    "mfaScan": "Pindai kode QR dengan aplikasi autentikator, lalu masukkan kode 6 digit yang ditampilkan.",
+    "mfaQrAlt": "Kode QR untuk aplikasi autentikator",
+    "mfaManualKey": "Atau masukkan kunci ini secara manual",
+    "mfaVerify": "Verifikasi dan aktifkan",
+    "mfaDisable": "Nonaktifkan autentikasi dua faktor",
+    "mfaDisableHint": "Masukkan kata sandi dan kode saat ini untuk mengonfirmasi."
   }
 }

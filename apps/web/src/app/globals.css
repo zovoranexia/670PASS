@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens. Brand colours come from the organisation's white-label settings: the root layout
+ * injects --brand-primary / --brand-accent (and a readable foreground) server-side, so there is no
+ * flash of the default palette. Fallbacks are the official 670PASS logo colours.
+ */
+:root {
+  --brand-primary: #0b4f5c;
+  --brand-primary-fg: #ffffff;
+  --brand-accent: #e6511a;
+
+  --background: #f6f9fa;
+  --foreground: #0f2a30;
+  --card: #ffffff;
+  --card-foreground: #0f2a30;
+  --popover: #ffffff;
+  --popover-foreground: #0f2a30;
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--brand-primary-fg);
+  --secondary: #e8f0f2;
+  --secondary-foreground: #123942;
+  --muted: #eef3f5;
+  --muted-foreground: #4b6870;
+  --accent: color-mix(in oklab, var(--brand-primary) 9%, white);
+  --accent-foreground: #0f2a30;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --success: #067647;
+  --warning: #b54708;
+  --border: #d6e2e6;
+  --input: #c3d3d8;
+  --ring: color-mix(in oklab, var(--brand-primary) 55%, white);
+  --radius: 0.625rem;
+}
+
+.dark {
+  --background: #08171b;
+  --foreground: #e6f0f2;
+  --card: #0e2227;
+  --card-foreground: #e6f0f2;
+  --popover: #0e2227;
+  --popover-foreground: #e6f0f2;
+  /* the dark teal brand colour is lifted so it stays readable on dark surfaces */
+  --primary: color-mix(in oklab, var(--brand-primary) 45%, white);
+  --primary-foreground: #06161a;
+  --secondary: #153038;
+  --secondary-foreground: #e6f0f2;
+  --muted: #12292f;
+  --muted-foreground: #93b0b8;
+  --accent: color-mix(in oklab, var(--brand-primary) 30%, #08171b);
+  --accent-foreground: #e6f0f2;
+  --destructive: #f97066;
+  --destructive-foreground: #1a0705;
+  --success: #47cd89;
+  --warning: #fdb022;
+  --border: #1d3a42;
+  --input: #254852;
+  --ring: color-mix(in oklab, var(--brand-primary) 40%, white);
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand-accent: var(--brand-accent);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--brand-primary) 25%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

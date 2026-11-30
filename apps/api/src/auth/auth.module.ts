@@ -27,6 +27,6 @@ import { TotpService } from './totp.service.js';
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: PermissionsGuard },
   ],
-  exports: [CryptoService, AuthService, PasswordService, SessionService],
+  exports: [CryptoService, AuthService, PasswordService, SessionService, LockoutService],
 })
 export class AuthModule {}

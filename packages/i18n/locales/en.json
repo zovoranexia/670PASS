@@ -77,11 +77,18 @@
     "updatedAt": "Last updated",
     "createdBy": "Created by",
     "unsavedChanges": "You have unsaved changes. Leave this page anyway?",
-    "pageOf": "Page {page} of {pages}",
+    "pageOf": "{page} / {pages}",
     "showing": "Showing {from}–{to} of {total}",
     "rowsPerPage": "Rows per page",
     "itemsSelected": "{count} selected",
-    "somethingWentWrong": "Something went wrong. Please try again."
+    "somethingWentWrong": "Something went wrong. Please try again.",
+    "totalCount": "{count} total",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "menu": "Menu",
+    "shownOnce": "These values are shown only once. Copy them now and store them safely."
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -189,7 +196,15 @@
       "verify_chain": "Verify hash chain",
       "export": "Export",
       "upload": "Upload"
-    }
+    },
+    "title": "Roles & Permissions",
+    "subtitle": "System roles are fixed. Create custom roles for finer control.",
+    "add": "New role",
+    "system": "System",
+    "systemReadOnly": "System roles cannot be changed.",
+    "permissionsHint": "Select the permissions this role grants. You can only grant permissions you hold yourself.",
+    "code": "Role code",
+    "permissionCount": "{count} of {total} permissions"
   },
   "enums": {
     "personCategory": {
@@ -380,13 +395,17 @@
       "slaExpired": "Your support period expired on {date}. Operations continue normally; renew to receive updates.",
       "renew": "Renew licence",
       "profileUsage": "{used} of {max} active profiles in use",
-      "nearLimit": "You are approaching the licensed profile limit ({used} of {max})."
+      "nearLimit": "You are approaching the licensed profile limit ({used} of {max}).",
+      "invalid": "No valid licence is installed. Some functions are restricted until a licence file is uploaded.",
+      "evaluation": "Evaluation mode: limited to {max} active profiles. Upload a licence file to remove the limit."
     },
     "alerts": {
       "title": "Alerts",
       "none": "No alerts — everything looks good.",
       "expiringCards": "{count} cards expire within {days} days",
-      "lowStockItem": "{item} is running low ({quantity} left)"
+      "lowStockItem": "{item} is running low ({quantity} left)",
+      "lowStockSummary": "{count} consumable items are running low",
+      "pendingApprovals": "{count} cards are waiting for approval"
     }
   },
   "persons": {
@@ -442,7 +461,9 @@
     "signatureClear": "Clear signature",
     "signatureUndo": "Undo stroke",
     "signatureEmpty": "Please provide a signature first.",
-    "mediaSaved": "Photo and signature saved"
+    "mediaSaved": "Photo and signature saved",
+    "invalidImage": "This file could not be read as an image.",
+    "signatureSave": "Save signature"
   },
   "cards": {
     "title": "ID Cards",
@@ -478,14 +499,19 @@
       "uploadProof": "Upload handover proof",
       "markIssued": "Mark as issued",
       "issued": "Card marked as issued",
-      "receipt": "Handover receipt"
+      "receipt": "Handover receipt",
+      "signatureCaptured": "Recipient signature captured"
     },
     "eid": {
       "title": "Digital ID",
       "description": "Mobile-friendly digital pass with a live QR code.",
       "export": "Export digital ID",
       "liveQr": "Live QR code"
-    }
+    },
+    "created": "Card created as a draft",
+    "expiryHint": "Leave empty to use the default validity period.",
+    "expiringWithin": "Expiring within {days} days",
+    "sameTemplate": "Same template as the previous card"
   },
   "approvals": {
     "title": "Approval Queue",
@@ -545,7 +571,64 @@
     "category": "Applies to category",
     "exportPng": "Export 300 DPI PNG",
     "sampleData": "Preview with sample data",
-    "outsideSafeZone": "This element extends outside the safe zone."
+    "outsideSafeZone": "This element extends outside the safe zone.",
+    "allCategories": "All categories",
+    "subtitle": "Create and edit CR80 card templates (front and back)",
+    "newTemplate": "New template",
+    "noTemplates": "There are no card templates yet",
+    "templates": "Templates",
+    "fit": "Fit",
+    "unsaved": "Unsaved changes",
+    "addElement": "Add element",
+    "grid": "Grid",
+    "uvHint": "The optional UV security layer is printed with UV ink to make the card harder to forge.",
+    "uvEnable": "Enable UV layer",
+    "active": "Active",
+    "uvRemove": "Remove UV layer",
+    "show": "Show",
+    "width": "Width",
+    "height": "Height",
+    "text": "Text",
+    "insertField": "Insert field",
+    "fontWeight": "Font weight",
+    "letterSpacing": "Letter spacing",
+    "alignLeft": "Left",
+    "alignCenter": "Centre",
+    "alignRight": "Right",
+    "verticalAlign": "Vertical alignment",
+    "alignTop": "Top",
+    "alignMiddle": "Middle",
+    "alignBottom": "Bottom",
+    "italic": "Italic",
+    "uppercase": "Upper-case",
+    "autoShrink": "Shrink text automatically to fit",
+    "fitContain": "Contain",
+    "fitCover": "Cover",
+    "fitStretch": "Stretch",
+    "replaceImage": "Replace image",
+    "shape": "Shape",
+    "shapeRoundedRect": "Rounded rectangle",
+    "shapeRect": "Rectangle",
+    "shapeCircle": "Circle / ellipse",
+    "shapeLine": "Line",
+    "cornerRadius": "Corner radius",
+    "borderWidth": "Border width",
+    "borderColor": "Border colour",
+    "errorCorrection": "Error correction",
+    "quietZone": "Quiet zone (modules)",
+    "foreground": "Foreground",
+    "background": "Background",
+    "barcodeValue": "Barcode value",
+    "showText": "Show text",
+    "fill": "Fill",
+    "stroke": "Outline",
+    "backgroundColor": "Background colour",
+    "backgroundImage": "Background image",
+    "clearImage": "Remove image",
+    "selectLayerHint": "Select an element on the card to edit its properties.",
+    "copy": "copy",
+    "default": "Default",
+    "inactive": "Inactive"
   },
   "print": {
     "queueTitle": "Print Queue",
@@ -598,7 +681,15 @@
     "crlUpdated": "Revocation list updated {time}",
     "crlStale": "The revocation list has not been updated for {days} days. Connect to the network to refresh it.",
     "scanAgain": "Scan another card",
-    "unsupportedCode": "This is not a 670PASS card."
+    "unsupportedCode": "This is not a 670PASS card.",
+    "openScanner": "Open offline scanner",
+    "unknownKey": "The signing key of this card is not cached on this device. Connect to the network and update the revocation list.",
+    "crlMissing": "No revocation list is cached. The card is genuine, but revoked cards cannot be detected offline.",
+    "signInRequired": "Sign in with a verifier account to check this code.",
+    "networkRequired": "This code can only be checked while connected to the network.",
+    "check": "Verify",
+    "syncFailed": "Update failed",
+    "updateCrl": "Update revocation list"
   },
   "consumables": {
     "title": "Consumables",
@@ -614,7 +705,11 @@
     "balance": "Balance",
     "autoDeducted": "Deducted automatically after each successful print.",
     "unitCost": "Unit cost (USD)",
-    "usageReport": "Consumable usage"
+    "usageReport": "Consumable usage",
+    "add": "Add item",
+    "perCard": "Used per card",
+    "perCardHint": "Deducted automatically for every printed card (0 = manual only).",
+    "changeHint": "Use a negative number to remove stock."
   },
   "integrations": {
     "title": "Integrations",
@@ -663,6 +758,73 @@
       "created": "Created",
       "updated": "Updated",
       "failed": "Failed"
+    },
+    "ui": {
+      "title": "Integrations",
+      "import": "Import",
+      "ldap": "LDAP / AD",
+      "api": "API keys",
+      "syncLog": "Sync history",
+      "importDone": "Import finished.",
+      "importPeople": "Import staff & members",
+      "importHint": "Upload a CSV or Excel file. It is validated first; nothing is saved until you confirm.",
+      "templateXlsx": "Download Excel template",
+      "templateCsv": "Download CSV template",
+      "chooseFile": "Choose CSV / Excel file",
+      "updateExisting": "Update existing profiles",
+      "validate": "Validate file",
+      "dryRunNotice": "Validation only — no data has been changed yet.",
+      "total": "Rows",
+      "created": "Created",
+      "updated": "Updated",
+      "unchanged": "Unchanged",
+      "skipped": "Skipped",
+      "failed": "Failed",
+      "duplicatesInFile": "{count} duplicate staff numbers in the file",
+      "line": "Line",
+      "result": "Result",
+      "details": "Details",
+      "commit": "Import valid rows",
+      "importPhotos": "Import photos (ZIP)",
+      "photosHint": "A ZIP file with one image per person, named after the staff number, e.g. E-001.jpg or E-001.png.",
+      "chooseZip": "Choose ZIP file",
+      "files": "Files",
+      "matched": "Matched",
+      "unmatched": "Unmatched",
+      "photosApplied": "{count} photos imported.",
+      "apiKeysHint": "External systems (HR, CRM) use an API key and an HMAC-SHA256 signature to push staff data. Keys and secrets are shown only once.",
+      "newKey": "New API key",
+      "prefix": "Prefix",
+      "scopes": "Permissions",
+      "lastUsed": "Last used",
+      "revoked": "Revoked",
+      "revoke": "Revoke",
+      "keyCreatedHint": "Store the key and signing secret securely. They cannot be retrieved later.",
+      "dryRun": "Dry run",
+      "fetched": "Fetched",
+      "suspended": "Suspended",
+      "safetyBrake": "Safety brake: too many people would have been suspended, so nobody was. Check the directory and the filter.",
+      "connectionOk": "Connection successful ({count} entries found)",
+      "ldapHint": "Synchronise staff from Active Directory / LDAP. The bind password is stored encrypted and never shown again.",
+      "host": "Server host",
+      "port": "Port",
+      "verifyCertificate": "Verify server certificate",
+      "bindPassword": "Bind password",
+      "schedule": "Schedule (cron)",
+      "scheduleHint": "e.g. 0 2 * * * = every day at 02:00 (Asia/Dili)",
+      "userFilter": "User filter",
+      "attributeMapping": "Attribute mapping",
+      "syncBehaviour": "Synchronisation behaviour",
+      "defaultCategory": "Default category",
+      "missingPolicy": "People missing from the directory",
+      "missingSuspendHint": "Suspending people revokes their active cards automatically.",
+      "missingIgnore": "Leave unchanged",
+      "missingSuspend": "Suspend (revokes cards)",
+      "autoDepartments": "Create missing departments automatically",
+      "enabledSchedule": "Enable scheduled synchronisation",
+      "testConnection": "Test connection",
+      "dryRunSync": "Preview sync (dry run)",
+      "runSync": "Synchronise now"
     }
   },
   "license": {
@@ -679,7 +841,8 @@
     "usedProfiles": "Active profiles in use",
     "features": "Licensed features",
     "lastVerified": "Last verified",
-    "invalidFile": "The licence file is invalid or was not issued for this server."
+    "invalidFile": "The licence file is invalid or was not issued for this server.",
+    "evaluation": "Evaluation mode (no licence installed)"
   },
   "settings": {
     "title": "System Settings",
@@ -705,7 +868,10 @@
     "workflow": "Workflow",
     "strictMakerChecker": "Enforce strict maker-checker",
     "strictMakerCheckerHelp": "When enabled, nobody can approve a card they created themselves.",
-    "saved": "Settings saved"
+    "saved": "Settings saved",
+    "verificationHelp": "How the QR code on each card is verified.",
+    "verificationBaseUrl": "Verification base URL",
+    "keyConfigured": "A key is already configured. Leave empty to keep it."
   },
   "audit": {
     "title": "Audit Trail",
@@ -721,7 +887,8 @@
     "verifyChain": "Verify chain integrity",
     "verifying": "Verifying…",
     "chainValid": "Hash chain intact: {count} records verified.",
-    "chainBroken": "Hash chain broken at record #{sequence}. The audit log may have been tampered with."
+    "chainBroken": "Hash chain broken at record #{sequence}. The audit log may have been tampered with.",
+    "recordsChecked": "{count} records checked"
   },
   "reports": {
     "title": "Reports",
@@ -732,7 +899,9 @@
     "exportCsv": "Export CSV",
     "exportPdf": "Export PDF",
     "generatedAt": "Generated on {time}",
-    "period": "Period"
+    "period": "Period",
+    "subtitle": "Export CSV reports. Every export is recorded in the audit trail.",
+    "auditedNote": "Exports are audited and contain only the selected period."
   },
   "users": {
     "title": "Users",
@@ -744,7 +913,15 @@
     "language": "Preferred language",
     "lastLogin": "Last sign-in",
     "mfa": "Two-factor authentication",
-    "resetPassword": "Reset password"
+    "resetPassword": "Reset password",
+    "temporaryPassword": "Temporary password",
+    "temporaryPasswordHint": "The user must choose a new password at first sign-in.",
+    "createHint": "A temporary password is generated and shown once.",
+    "mustChange": "Must change password",
+    "resetMfa": "Reset two-factor",
+    "unlock": "Unlock account",
+    "deactivate": "Deactivate",
+    "activate": "Activate"
   },
   "departments": {
     "title": "Departments",
@@ -864,7 +1041,17 @@
     "integrationNotConfigured": "This integration is not configured yet.",
     "syncRunning": "A synchronisation is already running.",
     "ldapMissingEmployeeNo": "The directory entry has no employee number.",
-    "ldapSafetyBrake": "Too many people are missing from the directory; suspension was skipped as a precaution."
+    "ldapSafetyBrake": "Too many people are missing from the directory; suspension was skipped as a precaution.",
+    "userNotFound": "User not found.",
+    "duplicateUsername": "This username is already taken.",
+    "duplicateEmail": "This email address is already in use.",
+    "lastSuperAdmin": "At least one active Super Administrator must remain.",
+    "cannotDeactivateSelf": "You cannot deactivate your own account.",
+    "roleNotFound": "Role not found.",
+    "roleSystemImmutable": "Built-in roles cannot be changed.",
+    "roleInUse": "This role is still assigned to users.",
+    "roleNameTaken": "A role with this code already exists.",
+    "roleEscalation": "You cannot grant permissions that you do not hold yourself."
   },
   "validation": {
     "required": "This field is required.",
@@ -899,5 +1086,19 @@
     "invalidPairingCode": "Enter the pairing code in the format XXXX-XXXX-XXXX.",
     "duplicateLayerId": "Layer identifiers must be unique.",
     "invalidUrl": "Enter a valid web address (https://…)."
+  },
+  "profile": {
+    "account": "Account",
+    "security": "Security",
+    "mfa": "Two-factor authentication",
+    "on": "On",
+    "off": "Off",
+    "mfaDescription": "Protect your account with a one-time code from an authenticator app each time you sign in.",
+    "mfaScan": "Scan the QR code with your authenticator app, then enter the 6-digit code it shows.",
+    "mfaQrAlt": "QR code for the authenticator app",
+    "mfaManualKey": "Or enter this key manually",
+    "mfaVerify": "Verify and enable",
+    "mfaDisable": "Disable two-factor authentication",
+    "mfaDisableHint": "Enter your password and a current code to confirm."
   }
 }

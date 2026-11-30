@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 475 120" width="475" height="120" role="img" aria-label="670Pass - ID Card Management System">
+  <title>670Pass</title>
+  <rect width="120" height="120" rx="28" fill="#F8FAFC"/>
+  <rect x="20" y="28" width="80" height="58" rx="10" fill="#0B4F5C"/>
+  <rect x="50" y="34" width="20" height="5" rx="2.5" fill="#F8FAFC"/>
+  <circle cx="41" cy="55" r="8.5" fill="#F8FAFC"/>
+  <path d="M27 78 C27 68 34 65 41 65 C48 65 55 68 55 78 Z" fill="#F8FAFC"/>
+  <rect x="62" y="52" width="26" height="5" rx="2.5" fill="#F8FAFC"/>
+  <rect x="62" y="63" width="16" height="5" rx="2.5" fill="#6FA0AA"/>
+  <circle cx="92" cy="88" r="17" fill="#E6511A" stroke="#F8FAFC" stroke-width="5"/>
+  <path d="M84 88 L90 94 L100 82" fill="none" stroke="#F8FAFC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(155 10)">
+    <g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#F8FAFC"><path d="M27.16 14.21 A14 14 0 0 0 0 19 V45"/><circle cx="14" cy="45" r="14"/></g>
+      <g stroke="#F8FAFC"><path d="M46 5 H74 L55 59"/></g>
+      <g stroke="#F8FAFC"><rect x="91" y="5" width="28" height="54" rx="14"/></g>
+      <g stroke="#FF7A45">
+        <path transform="translate(145 0)" d="M0 5 V59 M0 5 H13 A12.5 12.5 0 0 1 13 30 H0"/>
+        <path transform="translate(183 0)" d="M0 59 L19 5 L38 59 M7.5 41 H30.5"/>
+        <path transform="translate(239 0)" d="M26 15 C24 9 19 5 14 5 C7 5 2 9 2 17 C2 25 9 28 14 32 C19 36 26 39 26 47 C26 55 21 59 14 59 C9 59 4 55 2 49"/>
+        <path transform="translate(284 0)" d="M26 15 C24 9 19 5 14 5 C7 5 2 9 2 17 C2 25 9 28 14 32 C19 36 26 39 26 47 C26 55 21 59 14 59 C9 59 4 55 2 49"/>
+      </g>
+    </g>
+  </g>
+  <text x="150" y="106" textLength="320" lengthAdjust="spacing" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="600" fill="#B9D3D8">ID CARD MANAGEMENT SYSTEM</text>
+</svg>

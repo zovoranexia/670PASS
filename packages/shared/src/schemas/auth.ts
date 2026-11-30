@@ -50,10 +50,14 @@ export const userCreateSchema = z.object({
 });
 export type UserCreateInput = z.infer<typeof userCreateSchema>;
 
-export const userUpdateSchema = userCreateSchema
-  .omit({ password: true, username: true })
-  .partial()
-  .extend({ isActive: z.boolean().optional() });
+/** PATCH body: explicit and default-free (a .partial() of the create schema would re-apply its defaults). */
+export const userUpdateSchema = z.object({
+  email: z.email({ message: 'validation.invalidEmail' }).optional(),
+  fullName: requiredText(120).optional(),
+  language: languageSchema.optional(),
+  isActive: z.boolean().optional(),
+  roleIds: z.array(z.uuid()).min(1, { message: 'validation.required' }).optional(),
+});
 export type UserUpdateInput = z.infer<typeof userUpdateSchema>;
 
 export const updateProfileSchema = z.object({

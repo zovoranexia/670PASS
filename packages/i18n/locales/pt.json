@@ -77,11 +77,18 @@
     "updatedAt": "Última atualização",
     "createdBy": "Criado por",
     "unsavedChanges": "Tem alterações por guardar. Sair desta página mesmo assim?",
-    "pageOf": "Página {page} de {pages}",
+    "pageOf": "{page} / {pages}",
     "showing": "A mostrar {from}–{to} de {total}",
     "rowsPerPage": "Linhas por página",
     "itemsSelected": "{count} selecionado(s)",
-    "somethingWentWrong": "Ocorreu um erro. Por favor, tente novamente."
+    "somethingWentWrong": "Ocorreu um erro. Por favor, tente novamente.",
+    "totalCount": "{count} no total",
+    "theme": "Tema",
+    "themeLight": "Claro",
+    "themeDark": "Escuro",
+    "themeSystem": "Sistema",
+    "menu": "Menu",
+    "shownOnce": "Estes valores são apresentados apenas uma vez. Copie-os agora e guarde-os em segurança."
   },
   "nav": {
     "dashboard": "Painel",
@@ -189,7 +196,15 @@
       "verify_chain": "Verificar cadeia de hashes",
       "export": "Exportar",
       "upload": "Carregar"
-    }
+    },
+    "title": "Funções e Permissões",
+    "subtitle": "As funções do sistema são fixas. Crie funções personalizadas para um controlo mais fino.",
+    "add": "Nova função",
+    "system": "Sistema",
+    "systemReadOnly": "As funções do sistema não podem ser alteradas.",
+    "permissionsHint": "Selecione as permissões que esta função concede. Só pode conceder permissões que também possui.",
+    "code": "Código da função",
+    "permissionCount": "{count} de {total} permissões"
   },
   "enums": {
     "personCategory": {
@@ -380,13 +395,17 @@
       "slaExpired": "O seu período de suporte expirou em {date}. A operação continua normalmente; renove para receber atualizações.",
       "renew": "Renovar licença",
       "profileUsage": "{used} de {max} perfis ativos em utilização",
-      "nearLimit": "Está a aproximar-se do limite de perfis licenciados ({used} de {max})."
+      "nearLimit": "Está a aproximar-se do limite de perfis licenciados ({used} de {max}).",
+      "invalid": "Não está instalada nenhuma licença válida. Algumas funções ficam restritas até carregar um ficheiro de licença.",
+      "evaluation": "Modo de avaliação: limitado a {max} perfis ativos. Carregue um ficheiro de licença para remover o limite."
     },
     "alerts": {
       "title": "Alertas",
       "none": "Sem alertas — está tudo em ordem.",
       "expiringCards": "{count} cartões expiram nos próximos {days} dias",
-      "lowStockItem": "{item} está a acabar (restam {quantity})"
+      "lowStockItem": "{item} está a acabar (restam {quantity})",
+      "lowStockSummary": "{count} artigos consumíveis com stock baixo",
+      "pendingApprovals": "{count} cartões a aguardar aprovação"
     }
   },
   "persons": {
@@ -442,7 +461,9 @@
     "signatureClear": "Limpar assinatura",
     "signatureUndo": "Anular traço",
     "signatureEmpty": "Por favor, faça primeiro a assinatura.",
-    "mediaSaved": "Fotografia e assinatura guardadas"
+    "mediaSaved": "Fotografia e assinatura guardadas",
+    "invalidImage": "Não foi possível ler este ficheiro como imagem.",
+    "signatureSave": "Guardar assinatura"
   },
   "cards": {
     "title": "Cartões de Identificação",
@@ -478,14 +499,19 @@
       "uploadProof": "Carregar comprovativo de entrega",
       "markIssued": "Marcar como entregue",
       "issued": "Cartão marcado como entregue",
-      "receipt": "Recibo de entrega"
+      "receipt": "Recibo de entrega",
+      "signatureCaptured": "Assinatura do destinatário registada"
     },
     "eid": {
       "title": "Identificação Digital",
       "description": "Passe digital para telemóvel com código QR dinâmico.",
       "export": "Exportar identificação digital",
       "liveQr": "Código QR dinâmico"
-    }
+    },
+    "created": "Cartão criado como rascunho",
+    "expiryHint": "Deixe vazio para usar o prazo de validade predefinido.",
+    "expiringWithin": "A expirar nos próximos {days} dias",
+    "sameTemplate": "Mesmo modelo do cartão anterior"
   },
   "approvals": {
     "title": "Fila de Aprovação",
@@ -545,7 +571,64 @@
     "category": "Aplica-se à categoria",
     "exportPng": "Exportar PNG a 300 DPI",
     "sampleData": "Pré-visualizar com dados de exemplo",
-    "outsideSafeZone": "Este elemento ultrapassa a zona de segurança."
+    "outsideSafeZone": "Este elemento ultrapassa a zona de segurança.",
+    "allCategories": "Todas as categorias",
+    "subtitle": "Crie e edite modelos de cartão CR80 (frente e verso)",
+    "newTemplate": "Novo modelo",
+    "noTemplates": "Ainda não existem modelos de cartão",
+    "templates": "Modelos",
+    "fit": "Ajustar",
+    "unsaved": "Alterações por guardar",
+    "addElement": "Adicionar elemento",
+    "grid": "Grelha",
+    "uvHint": "A camada de segurança UV (opcional) é impressa com tinta UV para tornar o cartão mais difícil de falsificar.",
+    "uvEnable": "Ativar camada UV",
+    "active": "Ativo",
+    "uvRemove": "Remover camada UV",
+    "show": "Mostrar",
+    "width": "Largura",
+    "height": "Altura",
+    "text": "Texto",
+    "insertField": "Inserir campo",
+    "fontWeight": "Espessura da letra",
+    "letterSpacing": "Espaçamento das letras",
+    "alignLeft": "Esquerda",
+    "alignCenter": "Centro",
+    "alignRight": "Direita",
+    "verticalAlign": "Alinhamento vertical",
+    "alignTop": "Topo",
+    "alignMiddle": "Meio",
+    "alignBottom": "Base",
+    "italic": "Itálico",
+    "uppercase": "Maiúsculas",
+    "autoShrink": "Reduzir o texto automaticamente para caber",
+    "fitContain": "Conter",
+    "fitCover": "Cobrir",
+    "fitStretch": "Esticar",
+    "replaceImage": "Substituir imagem",
+    "shape": "Forma",
+    "shapeRoundedRect": "Retângulo arredondado",
+    "shapeRect": "Retângulo",
+    "shapeCircle": "Círculo / elipse",
+    "shapeLine": "Linha",
+    "cornerRadius": "Raio dos cantos",
+    "borderWidth": "Espessura do contorno",
+    "borderColor": "Cor do contorno",
+    "errorCorrection": "Correção de erros",
+    "quietZone": "Zona de silêncio (módulos)",
+    "foreground": "Cor da frente",
+    "background": "Fundo",
+    "barcodeValue": "Valor do código de barras",
+    "showText": "Mostrar texto",
+    "fill": "Preenchimento",
+    "stroke": "Contorno",
+    "backgroundColor": "Cor de fundo",
+    "backgroundImage": "Imagem de fundo",
+    "clearImage": "Remover imagem",
+    "selectLayerHint": "Selecione um elemento no cartão para editar as suas propriedades.",
+    "copy": "cópia",
+    "default": "Predefinido",
+    "inactive": "Inativo"
   },
   "print": {
     "queueTitle": "Fila de Impressão",
@@ -598,7 +681,15 @@
     "crlUpdated": "Lista de revogação atualizada {time}",
     "crlStale": "A lista de revogação não é atualizada há {days} dias. Ligue-se à rede para a atualizar.",
     "scanAgain": "Ler outro cartão",
-    "unsupportedCode": "Este não é um cartão 670PASS."
+    "unsupportedCode": "Este não é um cartão 670PASS.",
+    "openScanner": "Abrir leitor offline",
+    "unknownKey": "A chave de assinatura deste cartão não está guardada neste dispositivo. Ligue-se à rede e atualize a lista de revogação.",
+    "crlMissing": "Não há lista de revogação guardada. O cartão é genuíno, mas os cartões revogados não podem ser detetados offline.",
+    "signInRequired": "Inicie sessão com uma conta de verificador para validar este código.",
+    "networkRequired": "Este código só pode ser verificado com ligação à rede.",
+    "check": "Verificar",
+    "syncFailed": "Falha na atualização",
+    "updateCrl": "Atualizar lista de revogação"
   },
   "consumables": {
     "title": "Consumíveis",
@@ -614,7 +705,11 @@
     "balance": "Saldo",
     "autoDeducted": "Descontado automaticamente após cada impressão bem-sucedida.",
     "unitCost": "Custo unitário (USD)",
-    "usageReport": "Utilização de consumíveis"
+    "usageReport": "Utilização de consumíveis",
+    "add": "Adicionar artigo",
+    "perCard": "Consumo por cartão",
+    "perCardHint": "Deduzido automaticamente por cada cartão impresso (0 = apenas manual).",
+    "changeHint": "Use um número negativo para retirar stock."
   },
   "integrations": {
     "title": "Integrações",
@@ -663,6 +758,73 @@
       "created": "Criados",
       "updated": "Atualizados",
       "failed": "Falhados"
+    },
+    "ui": {
+      "title": "Integrações",
+      "import": "Importar",
+      "ldap": "LDAP / AD",
+      "api": "Chaves API",
+      "syncLog": "Histórico de sincronização",
+      "importDone": "Importação concluída.",
+      "importPeople": "Importar funcionários e membros",
+      "importHint": "Carregue um ficheiro CSV ou Excel. É validado primeiro; nada é guardado até confirmar.",
+      "templateXlsx": "Descarregar modelo Excel",
+      "templateCsv": "Descarregar modelo CSV",
+      "chooseFile": "Escolher ficheiro CSV / Excel",
+      "updateExisting": "Atualizar perfis existentes",
+      "validate": "Validar ficheiro",
+      "dryRunNotice": "Apenas validação — ainda não foram alterados dados.",
+      "total": "Linhas",
+      "created": "Criados",
+      "updated": "Atualizados",
+      "unchanged": "Sem alteração",
+      "skipped": "Ignorados",
+      "failed": "Falhados",
+      "duplicatesInFile": "{count} números de funcionário duplicados no ficheiro",
+      "line": "Linha",
+      "result": "Resultado",
+      "details": "Detalhes",
+      "commit": "Importar linhas válidas",
+      "importPhotos": "Importar fotografias (ZIP)",
+      "photosHint": "Ficheiro ZIP com uma imagem por pessoa, com o nome do número de funcionário, p. ex. E-001.jpg ou E-001.png.",
+      "chooseZip": "Escolher ficheiro ZIP",
+      "files": "Ficheiros",
+      "matched": "Associadas",
+      "unmatched": "Não associadas",
+      "photosApplied": "{count} fotografias importadas.",
+      "apiKeysHint": "Sistemas externos (RH, CRM) usam uma chave API e uma assinatura HMAC-SHA256 para enviar dados de funcionários. As chaves e segredos são apresentados apenas uma vez.",
+      "newKey": "Nova chave API",
+      "prefix": "Prefixo",
+      "scopes": "Permissões",
+      "lastUsed": "Última utilização",
+      "revoked": "Revogada",
+      "revoke": "Revogar",
+      "keyCreatedHint": "Guarde a chave e o segredo de assinatura em segurança. Não podem ser recuperados mais tarde.",
+      "dryRun": "Simulação",
+      "fetched": "Obtidos",
+      "suspended": "Suspensos",
+      "safetyBrake": "Travão de segurança: seriam suspensas demasiadas pessoas, pelo que ninguém foi suspenso. Verifique o diretório e o filtro.",
+      "connectionOk": "Ligação bem-sucedida ({count} entradas encontradas)",
+      "ldapHint": "Sincronize funcionários a partir do Active Directory / LDAP. A palavra-passe de ligação é guardada cifrada e nunca volta a ser apresentada.",
+      "host": "Servidor",
+      "port": "Porta",
+      "verifyCertificate": "Verificar certificado do servidor",
+      "bindPassword": "Palavra-passe de ligação",
+      "schedule": "Agendamento (cron)",
+      "scheduleHint": "ex.: 0 2 * * * = todos os dias às 02:00 (Asia/Dili)",
+      "userFilter": "Filtro de utilizadores",
+      "attributeMapping": "Mapeamento de atributos",
+      "syncBehaviour": "Comportamento da sincronização",
+      "defaultCategory": "Categoria predefinida",
+      "missingPolicy": "Pessoas ausentes do diretório",
+      "missingSuspendHint": "Suspender pessoas revoga automaticamente os seus cartões ativos.",
+      "missingIgnore": "Deixar inalteradas",
+      "missingSuspend": "Suspender (revoga cartões)",
+      "autoDepartments": "Criar automaticamente departamentos em falta",
+      "enabledSchedule": "Ativar sincronização agendada",
+      "testConnection": "Testar ligação",
+      "dryRunSync": "Pré-visualizar sincronização (simulação)",
+      "runSync": "Sincronizar agora"
     }
   },
   "license": {
@@ -679,7 +841,8 @@
     "usedProfiles": "Perfis ativos em utilização",
     "features": "Funcionalidades licenciadas",
     "lastVerified": "Última verificação",
-    "invalidFile": "O ficheiro de licença é inválido ou não foi emitido para este servidor."
+    "invalidFile": "O ficheiro de licença é inválido ou não foi emitido para este servidor.",
+    "evaluation": "Modo de avaliação (sem licença instalada)"
   },
   "settings": {
     "title": "Definições do Sistema",
@@ -705,7 +868,10 @@
     "workflow": "Fluxo de trabalho",
     "strictMakerChecker": "Impor separação estrita de funções (criar/aprovar)",
     "strictMakerCheckerHelp": "Quando ativado, ninguém pode aprovar um cartão que ele próprio criou.",
-    "saved": "Definições guardadas"
+    "saved": "Definições guardadas",
+    "verificationHelp": "Como o código QR de cada cartão é verificado.",
+    "verificationBaseUrl": "URL base de verificação",
+    "keyConfigured": "Já existe uma chave configurada. Deixe vazio para a manter."
   },
   "audit": {
     "title": "Registo de Auditoria",
@@ -721,7 +887,8 @@
     "verifyChain": "Verificar integridade da cadeia",
     "verifying": "A verificar…",
     "chainValid": "Cadeia de hashes íntegra: {count} registos verificados.",
-    "chainBroken": "Cadeia de hashes quebrada no registo n.º {sequence}. O registo de auditoria pode ter sido adulterado."
+    "chainBroken": "Cadeia de hashes quebrada no registo n.º {sequence}. O registo de auditoria pode ter sido adulterado.",
+    "recordsChecked": "{count} registos verificados"
   },
   "reports": {
     "title": "Relatórios",
@@ -732,7 +899,9 @@
     "exportCsv": "Exportar CSV",
     "exportPdf": "Exportar PDF",
     "generatedAt": "Gerado em {time}",
-    "period": "Período"
+    "period": "Período",
+    "subtitle": "Exporte relatórios CSV. Cada exportação fica registada na trilha de auditoria.",
+    "auditedNote": "As exportações são auditadas e contêm apenas o período selecionado."
   },
   "users": {
     "title": "Utilizadores",
@@ -744,7 +913,15 @@
     "language": "Idioma preferido",
     "lastLogin": "Último início de sessão",
     "mfa": "Autenticação de dois fatores",
-    "resetPassword": "Repor palavra-passe"
+    "resetPassword": "Repor palavra-passe",
+    "temporaryPassword": "Palavra-passe temporária",
+    "temporaryPasswordHint": "O utilizador tem de escolher uma nova palavra-passe no primeiro início de sessão.",
+    "createHint": "É gerada uma palavra-passe temporária, apresentada apenas uma vez.",
+    "mustChange": "Tem de alterar a palavra-passe",
+    "resetMfa": "Repor autenticação de dois fatores",
+    "unlock": "Desbloquear conta",
+    "deactivate": "Desativar",
+    "activate": "Ativar"
   },
   "departments": {
     "title": "Departamentos",
@@ -864,7 +1041,17 @@
     "integrationNotConfigured": "Esta integração ainda não está configurada.",
     "syncRunning": "Já está a decorrer uma sincronização.",
     "ldapMissingEmployeeNo": "A entrada do diretório não tem número de funcionário.",
-    "ldapSafetyBrake": "Faltam demasiadas pessoas no diretório; a suspensão foi ignorada por precaução."
+    "ldapSafetyBrake": "Faltam demasiadas pessoas no diretório; a suspensão foi ignorada por precaução.",
+    "userNotFound": "Utilizador não encontrado.",
+    "duplicateUsername": "Este nome de utilizador já está em uso.",
+    "duplicateEmail": "Este endereço de correio eletrónico já está em uso.",
+    "lastSuperAdmin": "Tem de permanecer pelo menos um Superadministrador ativo.",
+    "cannotDeactivateSelf": "Não pode desativar a sua própria conta.",
+    "roleNotFound": "Perfil não encontrado.",
+    "roleSystemImmutable": "Os perfis integrados não podem ser alterados.",
+    "roleInUse": "Este perfil ainda está atribuído a utilizadores.",
+    "roleNameTaken": "Já existe um perfil com este código.",
+    "roleEscalation": "Não pode conceder permissões que não possui."
   },
   "validation": {
     "required": "Este campo é obrigatório.",
@@ -899,5 +1086,19 @@
     "invalidPairingCode": "Introduza o código de emparelhamento no formato XXXX-XXXX-XXXX.",
     "duplicateLayerId": "Os identificadores das camadas devem ser únicos.",
     "invalidUrl": "Introduza um endereço web válido (https://…)."
+  },
+  "profile": {
+    "account": "Conta",
+    "security": "Segurança",
+    "mfa": "Autenticação de dois fatores",
+    "on": "Ativada",
+    "off": "Desativada",
+    "mfaDescription": "Proteja a sua conta com um código de uso único de uma aplicação de autenticação em cada início de sessão.",
+    "mfaScan": "Leia o código QR com a sua aplicação de autenticação e introduza o código de 6 dígitos apresentado.",
+    "mfaQrAlt": "Código QR para a aplicação de autenticação",
+    "mfaManualKey": "Ou introduza esta chave manualmente",
+    "mfaVerify": "Verificar e ativar",
+    "mfaDisable": "Desativar a autenticação de dois fatores",
+    "mfaDisableHint": "Introduza a sua palavra-passe e um código atual para confirmar."
   }
 }

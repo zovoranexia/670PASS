@@ -85,6 +85,13 @@ export interface Messages {
     readonly rowsPerPage: string;
     readonly itemsSelected: string;
     readonly somethingWentWrong: string;
+    readonly totalCount: string;
+    readonly theme: string;
+    readonly themeLight: string;
+    readonly themeDark: string;
+    readonly themeSystem: string;
+    readonly menu: string;
+    readonly shownOnce: string;
   };
   readonly nav: {
     readonly dashboard: string;
@@ -193,6 +200,14 @@ export interface Messages {
       readonly export: string;
       readonly upload: string;
     };
+    readonly title: string;
+    readonly subtitle: string;
+    readonly add: string;
+    readonly system: string;
+    readonly systemReadOnly: string;
+    readonly permissionsHint: string;
+    readonly code: string;
+    readonly permissionCount: string;
   };
   readonly enums: {
     readonly personCategory: {
@@ -384,12 +399,16 @@ export interface Messages {
       readonly renew: string;
       readonly profileUsage: string;
       readonly nearLimit: string;
+      readonly invalid: string;
+      readonly evaluation: string;
     };
     readonly alerts: {
       readonly title: string;
       readonly none: string;
       readonly expiringCards: string;
       readonly lowStockItem: string;
+      readonly lowStockSummary: string;
+      readonly pendingApprovals: string;
     };
   };
   readonly persons: {
@@ -446,6 +465,8 @@ export interface Messages {
     readonly signatureUndo: string;
     readonly signatureEmpty: string;
     readonly mediaSaved: string;
+    readonly invalidImage: string;
+    readonly signatureSave: string;
   };
   readonly cards: {
     readonly title: string;
@@ -482,6 +503,7 @@ export interface Messages {
       readonly markIssued: string;
       readonly issued: string;
       readonly receipt: string;
+      readonly signatureCaptured: string;
     };
     readonly eid: {
       readonly title: string;
@@ -489,6 +511,10 @@ export interface Messages {
       readonly export: string;
       readonly liveQr: string;
     };
+    readonly created: string;
+    readonly expiryHint: string;
+    readonly expiringWithin: string;
+    readonly sameTemplate: string;
   };
   readonly approvals: {
     readonly title: string;
@@ -549,6 +575,63 @@ export interface Messages {
     readonly exportPng: string;
     readonly sampleData: string;
     readonly outsideSafeZone: string;
+    readonly allCategories: string;
+    readonly subtitle: string;
+    readonly newTemplate: string;
+    readonly noTemplates: string;
+    readonly templates: string;
+    readonly fit: string;
+    readonly unsaved: string;
+    readonly addElement: string;
+    readonly grid: string;
+    readonly uvHint: string;
+    readonly uvEnable: string;
+    readonly active: string;
+    readonly uvRemove: string;
+    readonly show: string;
+    readonly width: string;
+    readonly height: string;
+    readonly text: string;
+    readonly insertField: string;
+    readonly fontWeight: string;
+    readonly letterSpacing: string;
+    readonly alignLeft: string;
+    readonly alignCenter: string;
+    readonly alignRight: string;
+    readonly verticalAlign: string;
+    readonly alignTop: string;
+    readonly alignMiddle: string;
+    readonly alignBottom: string;
+    readonly italic: string;
+    readonly uppercase: string;
+    readonly autoShrink: string;
+    readonly fitContain: string;
+    readonly fitCover: string;
+    readonly fitStretch: string;
+    readonly replaceImage: string;
+    readonly shape: string;
+    readonly shapeRoundedRect: string;
+    readonly shapeRect: string;
+    readonly shapeCircle: string;
+    readonly shapeLine: string;
+    readonly cornerRadius: string;
+    readonly borderWidth: string;
+    readonly borderColor: string;
+    readonly errorCorrection: string;
+    readonly quietZone: string;
+    readonly foreground: string;
+    readonly background: string;
+    readonly barcodeValue: string;
+    readonly showText: string;
+    readonly fill: string;
+    readonly stroke: string;
+    readonly backgroundColor: string;
+    readonly backgroundImage: string;
+    readonly clearImage: string;
+    readonly selectLayerHint: string;
+    readonly copy: string;
+    readonly default: string;
+    readonly inactive: string;
   };
   readonly print: {
     readonly queueTitle: string;
@@ -602,6 +685,14 @@ export interface Messages {
     readonly crlStale: string;
     readonly scanAgain: string;
     readonly unsupportedCode: string;
+    readonly openScanner: string;
+    readonly unknownKey: string;
+    readonly crlMissing: string;
+    readonly signInRequired: string;
+    readonly networkRequired: string;
+    readonly check: string;
+    readonly syncFailed: string;
+    readonly updateCrl: string;
   };
   readonly consumables: {
     readonly title: string;
@@ -618,6 +709,10 @@ export interface Messages {
     readonly autoDeducted: string;
     readonly unitCost: string;
     readonly usageReport: string;
+    readonly add: string;
+    readonly perCard: string;
+    readonly perCardHint: string;
+    readonly changeHint: string;
   };
   readonly integrations: {
     readonly title: string;
@@ -667,6 +762,73 @@ export interface Messages {
       readonly updated: string;
       readonly failed: string;
     };
+    readonly ui: {
+      readonly title: string;
+      readonly import: string;
+      readonly ldap: string;
+      readonly api: string;
+      readonly syncLog: string;
+      readonly importDone: string;
+      readonly importPeople: string;
+      readonly importHint: string;
+      readonly templateXlsx: string;
+      readonly templateCsv: string;
+      readonly chooseFile: string;
+      readonly updateExisting: string;
+      readonly validate: string;
+      readonly dryRunNotice: string;
+      readonly total: string;
+      readonly created: string;
+      readonly updated: string;
+      readonly unchanged: string;
+      readonly skipped: string;
+      readonly failed: string;
+      readonly duplicatesInFile: string;
+      readonly line: string;
+      readonly result: string;
+      readonly details: string;
+      readonly commit: string;
+      readonly importPhotos: string;
+      readonly photosHint: string;
+      readonly chooseZip: string;
+      readonly files: string;
+      readonly matched: string;
+      readonly unmatched: string;
+      readonly photosApplied: string;
+      readonly apiKeysHint: string;
+      readonly newKey: string;
+      readonly prefix: string;
+      readonly scopes: string;
+      readonly lastUsed: string;
+      readonly revoked: string;
+      readonly revoke: string;
+      readonly keyCreatedHint: string;
+      readonly dryRun: string;
+      readonly fetched: string;
+      readonly suspended: string;
+      readonly safetyBrake: string;
+      readonly connectionOk: string;
+      readonly ldapHint: string;
+      readonly host: string;
+      readonly port: string;
+      readonly verifyCertificate: string;
+      readonly bindPassword: string;
+      readonly schedule: string;
+      readonly scheduleHint: string;
+      readonly userFilter: string;
+      readonly attributeMapping: string;
+      readonly syncBehaviour: string;
+      readonly defaultCategory: string;
+      readonly missingPolicy: string;
+      readonly missingSuspendHint: string;
+      readonly missingIgnore: string;
+      readonly missingSuspend: string;
+      readonly autoDepartments: string;
+      readonly enabledSchedule: string;
+      readonly testConnection: string;
+      readonly dryRunSync: string;
+      readonly runSync: string;
+    };
   };
   readonly license: {
     readonly title: string;
@@ -683,6 +845,7 @@ export interface Messages {
     readonly features: string;
     readonly lastVerified: string;
     readonly invalidFile: string;
+    readonly evaluation: string;
   };
   readonly settings: {
     readonly title: string;
@@ -709,6 +872,9 @@ export interface Messages {
     readonly strictMakerChecker: string;
     readonly strictMakerCheckerHelp: string;
     readonly saved: string;
+    readonly verificationHelp: string;
+    readonly verificationBaseUrl: string;
+    readonly keyConfigured: string;
   };
   readonly audit: {
     readonly title: string;
@@ -725,6 +891,7 @@ export interface Messages {
     readonly verifying: string;
     readonly chainValid: string;
     readonly chainBroken: string;
+    readonly recordsChecked: string;
   };
   readonly reports: {
     readonly title: string;
@@ -736,6 +903,8 @@ export interface Messages {
     readonly exportPdf: string;
     readonly generatedAt: string;
     readonly period: string;
+    readonly subtitle: string;
+    readonly auditedNote: string;
   };
   readonly users: {
     readonly title: string;
@@ -748,6 +917,14 @@ export interface Messages {
     readonly lastLogin: string;
     readonly mfa: string;
     readonly resetPassword: string;
+    readonly temporaryPassword: string;
+    readonly temporaryPasswordHint: string;
+    readonly createHint: string;
+    readonly mustChange: string;
+    readonly resetMfa: string;
+    readonly unlock: string;
+    readonly deactivate: string;
+    readonly activate: string;
   };
   readonly departments: {
     readonly title: string;
@@ -868,6 +1045,16 @@ export interface Messages {
     readonly syncRunning: string;
     readonly ldapMissingEmployeeNo: string;
     readonly ldapSafetyBrake: string;
+    readonly userNotFound: string;
+    readonly duplicateUsername: string;
+    readonly duplicateEmail: string;
+    readonly lastSuperAdmin: string;
+    readonly cannotDeactivateSelf: string;
+    readonly roleNotFound: string;
+    readonly roleSystemImmutable: string;
+    readonly roleInUse: string;
+    readonly roleNameTaken: string;
+    readonly roleEscalation: string;
   };
   readonly validation: {
     readonly required: string;
@@ -902,5 +1089,19 @@ export interface Messages {
     readonly invalidPairingCode: string;
     readonly duplicateLayerId: string;
     readonly invalidUrl: string;
+  };
+  readonly profile: {
+    readonly account: string;
+    readonly security: string;
+    readonly mfa: string;
+    readonly on: string;
+    readonly off: string;
+    readonly mfaDescription: string;
+    readonly mfaScan: string;
+    readonly mfaQrAlt: string;
+    readonly mfaManualKey: string;
+    readonly mfaVerify: string;
+    readonly mfaDisable: string;
+    readonly mfaDisableHint: string;
   };
 }
