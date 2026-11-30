@@ -5,3 +5,7 @@ packages:
 
 allowBuilds:
   esbuild: true
+  prisma: true
+  '@prisma/engines': true
+  '@swc/core': true
+  '@scarf/scarf': false

@@ -800,6 +800,7 @@
   "errors": {
     "unauthorized": "Autentikasi diperlukan.",
     "forbidden": "Anda tidak memiliki izin untuk melakukan tindakan ini.",
+    "passwordChangeRequired": "Anda harus mengubah kata sandi sebelum dapat melanjutkan.",
     "notFound": "Catatan yang diminta tidak ditemukan.",
     "validationFailed": "Beberapa isian tidak valid.",
     "conflict": "Catatan ini bertentangan dengan catatan yang sudah ada.",

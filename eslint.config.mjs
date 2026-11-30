@@ -11,6 +11,7 @@ export default tseslint.config(
       '**/.next/**',
       '**/.turbo/**',
       '**/coverage/**',
+      '**/generated/**',
       '**/bin/**',
       '**/obj/**',
       '**/publish/**',
@@ -33,6 +34,16 @@ export default tseslint.config(
   },
   {
     files: ['**/*.config.{js,mjs,cjs,ts}', '**/scripts/**', '**/tools/**'],
+    rules: { 'no-console': 'off' },
+  },
+  {
+    // NestJS resolves constructor dependencies from emitted decorator metadata, so injectable
+    // classes must stay value imports. `import type` would silently break dependency injection.
+    files: ['apps/api/**/*.ts'],
+    rules: { '@typescript-eslint/consistent-type-imports': 'off' },
+  },
+  {
+    files: ['apps/api/prisma/seed.ts', 'tools/**/src/cli.ts', 'apps/api/src/main.ts'],
     rules: { 'no-console': 'off' },
   },
   prettier,

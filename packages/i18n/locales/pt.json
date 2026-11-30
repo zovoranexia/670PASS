@@ -800,6 +800,7 @@
   "errors": {
     "unauthorized": "É necessária autenticação.",
     "forbidden": "Não tem permissão para executar esta ação.",
+    "passwordChangeRequired": "Tem de alterar a palavra-passe antes de poder continuar.",
     "notFound": "O registo pedido não foi encontrado.",
     "validationFailed": "Alguns campos são inválidos.",
     "conflict": "Este registo entra em conflito com um já existente.",

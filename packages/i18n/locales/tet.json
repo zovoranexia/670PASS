@@ -800,6 +800,7 @@
   "errors": {
     "unauthorized": "Presiza autentikasaun.",
     "forbidden": "Ita-boot la iha permisaun atu halo asaun ida-ne'e.",
+    "passwordChangeRequired": "Ita-boot tenke troka liafuan-pase molok bele kontinua.",
     "notFound": "Rejistu ne'ebé husu la hetan.",
     "validationFailed": "Kampu balu la válidu.",
     "conflict": "Rejistu ida-ne'e konflitu ho rejistu ne'ebé eziste ona.",

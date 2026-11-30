@@ -1,0 +1,664 @@
+// 670PASS database schema (PostgreSQL 16).
+// Enum values mirror @670pass/shared 1:1 (a unit test enforces this).
+// All instants are TIMESTAMPTZ (UTC); calendar dates (join/issue/expiry) are DATE.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────────── enums ─────────────────────────────
+
+enum Language {
+  en
+  tet
+  pt
+  id
+}
+
+enum VerificationMode {
+  LAN_ONLY
+  OFFLINE_ED25519
+  HYBRID_PUBLIC
+}
+
+enum LicenseStatus {
+  VALID
+  SLA_EXPIRED_GRACE
+  INVALID
+}
+
+enum PersonCategory {
+  PERMANENT_STAFF
+  CONTRACT
+  MEMBER
+  VIP
+  VISITOR
+}
+
+enum PersonStatus {
+  ACTIVE
+  SUSPENDED
+  RESIGNED
+  RETIRED
+  EXPIRED
+}
+
+enum SyncSource {
+  MANUAL
+  CSV
+  LDAP
+  API_WEBHOOK
+}
+
+enum CardOrientation {
+  LANDSCAPE
+  PORTRAIT
+}
+
+enum CardStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  QUEUED_PRINT
+  PRINTING
+  PRINTED
+  ISSUED
+  REVOKED
+  EXPIRED
+}
+
+enum ReprintReason {
+  NEW_ISSUE
+  LOST
+  DAMAGED
+  ROLE_CHANGE
+  EXPIRED
+  DATA_CORRECTION
+}
+
+enum PrintJobStatus {
+  PENDING
+  DISPATCHED
+  PRINTING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum PrintAgentStatus {
+  PENDING_PAIRING
+  ONLINE
+  OFFLINE
+  REVOKED
+}
+
+enum ConsumableType {
+  BLANK_CARD
+  RIBBON_YMCKO
+  RIBBON_YMCKK
+  RETRANSFER_FILM
+  LANYARD
+  CARD_HOLDER
+  OTHER
+}
+
+enum ConsumableLedgerReason {
+  STOCK_IN
+  PRINT_JOB
+  ADJUSTMENT
+  WASTE
+}
+
+enum IntegrationConnectorType {
+  LDAP
+  REST_API
+  WEBHOOK
+  CSV
+}
+
+enum SyncRunStatus {
+  RUNNING
+  SUCCESS
+  PARTIAL
+  FAILED
+  DRY_RUN
+}
+
+enum AuditAction {
+  AUTH_LOGIN
+  AUTH_LOGIN_FAILED
+  AUTH_LOGOUT
+  AUTH_MFA_ENABLED
+  PERSON_CREATED
+  PERSON_UPDATED
+  PERSON_STATUS_CHANGED
+  PERSON_IMPORTED
+  PERSON_SYNCED
+  PERSON_MEDIA_UPDATED
+  CARD_CREATED
+  CARD_SUBMITTED
+  CARD_APPROVED
+  CARD_REJECTED
+  CARD_QUEUED
+  CARD_PRINTED
+  CARD_REPRINTED
+  CARD_ISSUED
+  CARD_REVOKED
+  CARD_EXPIRED
+  TEMPLATE_CREATED
+  TEMPLATE_UPDATED
+  SETTINGS_UPDATED
+  LICENSE_UPLOADED
+  USER_CREATED
+  USER_UPDATED
+  ROLE_UPDATED
+  INTEGRATION_UPDATED
+  PRINT_AGENT_PAIRED
+  PRINT_AGENT_REVOKED
+  CONSUMABLE_ADJUSTED
+  REPORT_EXPORTED
+}
+
+// ───────────────────── settings, licence, keys ─────────────────────
+
+/// Single-row white-label configuration (id is always 1).
+model SystemSettings {
+  id                        Int              @id @default(1)
+  orgName                   String
+  orgShortName              String
+  logoUrl                   String?
+  faviconUrl                String?
+  primaryColor              String           @default("#0B4F5C")
+  secondaryColor            String           @default("#E6511A")
+  idNumberPrefix            String
+  idNumberFormat            String           @default("{PREFIX}-{YYYY}-{SEQ:6}")
+  defaultLanguage           Language         @default(en)
+  timezone                  String           @default("Asia/Dili")
+  verificationMode          VerificationMode @default(LAN_ONLY)
+  /// Public base URL embedded in LAN_ONLY QR codes, e.g. https://670pass.org.local
+  verificationBaseUrl       String?
+  hybridPublicEndpoint      String?
+  /// AES-256-GCM envelope (see common/crypto/aes-gcm.ts)
+  hybridApiKeyEncrypted     String?
+  enforceStrictMakerChecker Boolean          @default(true)
+  updatedAt                 DateTime         @updatedAt @db.Timestamptz(3)
+  updatedById               String?          @db.Uuid
+}
+
+/// Vendor-signed licence uploads. The newest row with isCurrent = true is authoritative.
+model LicenseRecord {
+  id                  String        @id @default(uuid()) @db.Uuid
+  licensePayloadJson  Json
+  signature           String
+  hardwareFingerprint String
+  licensedOrgName     String
+  maxActiveProfiles   Int
+  issuedAt            DateTime      @db.Timestamptz(3)
+  slaExpiresAt        DateTime      @db.Timestamptz(3)
+  lastVerifiedAt      DateTime      @db.Timestamptz(3)
+  status              LicenseStatus
+  isCurrent           Boolean       @default(true)
+  uploadedById        String?       @db.Uuid
+  createdAt           DateTime      @default(now()) @db.Timestamptz(3)
+
+  @@index([isCurrent])
+}
+
+/// Ed25519 key pairs that sign offline QR payloads and revocation lists. The private key is
+/// stored encrypted with the master key; the public key is embedded in the offline scanner.
+model SigningKey {
+  /// Short key identifier carried in every QR (e.g. "k1")
+  id                  String    @id
+  publicKeyPem        String
+  privateKeyEncrypted String
+  isActive            Boolean   @default(true)
+  createdAt           DateTime  @default(now()) @db.Timestamptz(3)
+  retiredAt           DateTime? @db.Timestamptz(3)
+}
+
+/// Atomic counters (card serial numbers per prefix/year, etc.).
+model SerialCounter {
+  scope     String   @id
+  value     Int      @default(0)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+
+// ───────────────────────── identity & RBAC ─────────────────────────
+
+model User {
+  id                 String    @id @default(uuid()) @db.Uuid
+  email              String    @unique
+  username           String    @unique
+  /// Argon2id PHC string
+  passwordHash       String
+  fullName           String
+  language           Language  @default(en)
+  isActive           Boolean   @default(true)
+  mustChangePassword Boolean   @default(false)
+  mfaEnabled         Boolean   @default(false)
+  mfaSecretEncrypted String?
+  passwordChangedAt  DateTime  @default(now()) @db.Timestamptz(3)
+  lastLoginAt        DateTime? @db.Timestamptz(3)
+  createdAt          DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime  @updatedAt @db.Timestamptz(3)
+
+  roles    UserRole[]
+  sessions RefreshSession[]
+
+  cardsCreated  IdCard[]       @relation("CardCreatedBy")
+  cardsApproved IdCard[]       @relation("CardApprovedBy")
+  cardsPrinted  IdCard[]       @relation("CardPrintedBy")
+  cardsIssued   IdCard[]       @relation("CardIssuedBy")
+  printJobs     PrintJob[]
+  notifications Notification[]
+}
+
+model Role {
+  id          String  @id @default(uuid()) @db.Uuid
+  /// Stable code, e.g. SUPER_ADMIN or a custom slug
+  name        String  @unique
+  displayName String
+  description String?
+  /// Built-in roles cannot be deleted and their code cannot change
+  isSystem    Boolean @default(false)
+
+  permissions RolePermission[]
+  users       UserRole[]
+}
+
+model Permission {
+  id    String @id @default(uuid()) @db.Uuid
+  /// e.g. "card:approve" (see @670pass/shared PERMISSION_VALUES)
+  code  String @unique
+  group String
+
+  roles RolePermission[]
+}
+
+model RolePermission {
+  roleId       String     @db.Uuid
+  permissionId String     @db.Uuid
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+}
+
+model UserRole {
+  userId String @db.Uuid
+  roleId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role   Role   @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+}
+
+/// Opaque refresh tokens (only the SHA-256 hash is stored). Tokens rotate on every use; replaying
+/// an already-rotated token revokes the whole family.
+model RefreshSession {
+  id           String    @id @default(uuid()) @db.Uuid
+  userId       String    @db.Uuid
+  familyId     String    @db.Uuid
+  tokenHash    String    @unique
+  userAgent    String?
+  ip           String?
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+  lastUsedAt   DateTime? @db.Timestamptz(3)
+  expiresAt    DateTime  @db.Timestamptz(3)
+  revokedAt    DateTime? @db.Timestamptz(3)
+  replacedById String?   @db.Uuid
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+  @@index([expiresAt])
+}
+
+// ───────────────────────── organisation & people ─────────────────────────
+
+model Department {
+  id        String   @id @default(uuid()) @db.Uuid
+  code      String   @unique
+  name      String
+  /// Optional localised names: { "tet": "...", "pt": "...", "id": "..." }
+  namesJson Json?
+  parentId  String?  @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  parent   Department?  @relation("DepartmentTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children Department[] @relation("DepartmentTree")
+  persons  Person[]
+
+  @@index([parentId])
+}
+
+model Person {
+  id                    String         @id @default(uuid()) @db.Uuid
+  /// Identifier in the upstream HRIS / LDAP (objectGUID, HR id, ...)
+  externalId            String?        @unique
+  employeeOrMemberNo    String         @unique
+  fullName              String
+  titleOrRank           String?
+  departmentId          String         @db.Uuid
+  category              PersonCategory
+  email                 String?
+  phone                 String?
+  /// AES-256-GCM envelope. Never selected into list responses.
+  nationalIdNoEncrypted String?
+  /// HMAC-SHA256 blind index, allows duplicate detection without decrypting
+  nationalIdNoHash      String?        @unique
+  bloodType             String?
+  emergencyContact      String?
+  joinDate              DateTime?      @db.Date
+  contractEndDate       DateTime?      @db.Date
+  status                PersonStatus   @default(ACTIVE)
+  photoObjectKey        String?
+  signatureObjectKey    String?
+  metadataJson          Json?
+  syncSource            SyncSource     @default(MANUAL)
+  createdAt             DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt             DateTime       @updatedAt @db.Timestamptz(3)
+
+  department Department @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  cards      IdCard[]
+
+  @@index([departmentId])
+  @@index([status])
+  @@index([category])
+  @@index([fullName])
+}
+
+// ───────────────────────── cards ─────────────────────────
+
+model CardTemplate {
+  id              String          @id @default(uuid()) @db.Uuid
+  name            String
+  category        PersonCategory?
+  orientation     CardOrientation @default(LANDSCAPE)
+  widthMm         Float           @default(85.6)
+  heightMm        Float           @default(53.98)
+  dpi             Int             @default(300)
+  frontDesignJson Json
+  backDesignJson  Json
+  uvOverlayJson   Json?
+  isDefault       Boolean         @default(false)
+  version         Int             @default(1)
+  isActive        Boolean         @default(true)
+  createdAt       DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime        @updatedAt @db.Timestamptz(3)
+
+  cards IdCard[]
+
+  @@index([category, isDefault])
+}
+
+model IdCard {
+  id                String        @id @default(uuid()) @db.Uuid
+  /// Formatted via SystemSettings.idNumberFormat, e.g. KTN-2026-000042
+  cardSerialNo      String        @unique
+  personId          String        @db.Uuid
+  templateId        String        @db.Uuid
+  /// UUIDv4 embedded in LAN_ONLY / HYBRID_PUBLIC QR codes
+  verificationToken String        @unique @default(uuid()) @db.Uuid
+  /// base64url Ed25519 signature of the offline QR payload
+  ed25519Signature  String?
+  signingKeyId      String?
+  rfidUid           String?
+  status            CardStatus    @default(DRAFT)
+  issueDate         DateTime?     @db.Date
+  expiryDate        DateTime?     @db.Date
+  frontRenderKey    String?
+  backRenderKey     String?
+  rejectionReason   String?
+  reprintReason     ReprintReason @default(NEW_ISSUE)
+  previousCardId    String?       @unique @db.Uuid
+  createdById       String        @db.Uuid
+  approvedById      String?       @db.Uuid
+  printedById       String?       @db.Uuid
+  issuedById        String?       @db.Uuid
+  submittedAt       DateTime?     @db.Timestamptz(3)
+  approvedAt        DateTime?     @db.Timestamptz(3)
+  printedAt         DateTime?     @db.Timestamptz(3)
+  issuedAt          DateTime?     @db.Timestamptz(3)
+  revokedAt         DateTime?     @db.Timestamptz(3)
+  revocationReason  String?
+  /// Recipient signature / photo proof of handover
+  handoverProofKey  String?
+  createdAt         DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime      @updatedAt @db.Timestamptz(3)
+
+  person     Person       @relation(fields: [personId], references: [id], onDelete: Restrict)
+  template   CardTemplate @relation(fields: [templateId], references: [id], onDelete: Restrict)
+  previous   IdCard?      @relation("CardReprint", fields: [previousCardId], references: [id], onDelete: Restrict)
+  next       IdCard?      @relation("CardReprint")
+  createdBy  User         @relation("CardCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  approvedBy User?        @relation("CardApprovedBy", fields: [approvedById], references: [id], onDelete: SetNull)
+  printedBy  User?        @relation("CardPrintedBy", fields: [printedById], references: [id], onDelete: SetNull)
+  issuedBy   User?        @relation("CardIssuedBy", fields: [issuedById], references: [id], onDelete: SetNull)
+  printJobs  PrintJob[]
+
+  @@index([personId, status])
+  @@index([status])
+  @@index([expiryDate])
+  @@index([templateId])
+}
+
+// ───────────────────────── printing ─────────────────────────
+
+model PrintAgent {
+  id                   String           @id @default(uuid()) @db.Uuid
+  name                 String
+  machineName          String?
+  agentVersion         String?
+  /// SHA-256 of the one-time pairing code (cleared after pairing)
+  pairingCodeHash      String?          @unique
+  pairingCodeExpiresAt DateTime?        @db.Timestamptz(3)
+  /// SHA-256 of the persistent agent token issued at pairing
+  pairingTokenHash     String?          @unique
+  printerModel         String?
+  capabilitiesJson     Json?
+  status               PrintAgentStatus @default(PENDING_PAIRING)
+  lastHeartbeatAt      DateTime?        @db.Timestamptz(3)
+  createdAt            DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt            DateTime         @updatedAt @db.Timestamptz(3)
+
+  jobs    PrintJob[]
+  batches PrintBatch[]
+}
+
+model PrintBatch {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String?
+  agentId     String?  @db.Uuid
+  createdById String   @db.Uuid
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  agent PrintAgent? @relation(fields: [agentId], references: [id], onDelete: SetNull)
+  jobs  PrintJob[]
+}
+
+model PrintJob {
+  id           String         @id @default(uuid()) @db.Uuid
+  cardId       String         @db.Uuid
+  agentId      String         @db.Uuid
+  batchId      String?        @db.Uuid
+  status       PrintJobStatus @default(PENDING)
+  priority     Int            @default(5)
+  duplex       Boolean        @default(true)
+  applyUv      Boolean        @default(false)
+  encodeRfid   Boolean        @default(false)
+  retryCount   Int            @default(0)
+  errorCode    String?
+  errorMessage String?
+  rfidUid      String?
+  createdById  String         @db.Uuid
+  createdAt    DateTime       @default(now()) @db.Timestamptz(3)
+  dispatchedAt DateTime?      @db.Timestamptz(3)
+  startedAt    DateTime?      @db.Timestamptz(3)
+  completedAt  DateTime?      @db.Timestamptz(3)
+
+  card      IdCard             @relation(fields: [cardId], references: [id], onDelete: Restrict)
+  agent     PrintAgent         @relation(fields: [agentId], references: [id], onDelete: Restrict)
+  batch     PrintBatch?        @relation(fields: [batchId], references: [id], onDelete: SetNull)
+  createdBy User               @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  ledger    ConsumableLedger[]
+
+  @@index([status, priority, createdAt])
+  @@index([agentId, status])
+  @@index([cardId])
+}
+
+// ───────────────────────── consumables ─────────────────────────
+
+/// Ribbon stock is counted in *prints remaining* (e.g. 250 per YMCKO roll) so that a successful
+/// print deducts `consumptionPerCard` whole units from every auto-deduct item.
+model ConsumableStock {
+  id                 String         @id @default(uuid()) @db.Uuid
+  type               ConsumableType
+  name               String
+  sku                String?        @unique
+  quantity           Int            @default(0)
+  lowStockThreshold  Int            @default(0)
+  consumptionPerCard Int            @default(0)
+  unitCostUsd        Decimal?       @db.Decimal(10, 2)
+  isActive           Boolean        @default(true)
+  createdAt          DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime       @updatedAt @db.Timestamptz(3)
+
+  ledger ConsumableLedger[]
+
+  @@index([type])
+}
+
+model ConsumableLedger {
+  id           String                 @id @default(uuid()) @db.Uuid
+  stockId      String                 @db.Uuid
+  delta        Int
+  balanceAfter Int
+  reason       ConsumableLedgerReason
+  printJobId   String?                @db.Uuid
+  note         String?
+  createdById  String?                @db.Uuid
+  createdAt    DateTime               @default(now()) @db.Timestamptz(3)
+
+  stock    ConsumableStock @relation(fields: [stockId], references: [id], onDelete: Restrict)
+  printJob PrintJob?       @relation(fields: [printJobId], references: [id], onDelete: SetNull)
+
+  @@index([stockId, createdAt])
+}
+
+// ───────────────────────── integrations ─────────────────────────
+
+model IntegrationConnector {
+  id              String                   @id @default(uuid()) @db.Uuid
+  type            IntegrationConnectorType
+  name            String
+  enabled         Boolean                  @default(false)
+  /// Non-secret configuration (host, baseDn, attribute mapping, ...)
+  configJson      Json
+  /// AES-256-GCM envelope for secrets (LDAP bind password, webhook HMAC secret)
+  secretEncrypted String?
+  scheduleCron    String?
+  lastRunAt       DateTime?                @db.Timestamptz(3)
+  createdAt       DateTime                 @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime                 @updatedAt @db.Timestamptz(3)
+
+  syncLogs SyncLog[]
+}
+
+/// Inbound REST integration keys. The key itself is shown once; we keep its hash plus an
+/// encrypted per-key HMAC secret used to verify request signatures.
+model ApiKey {
+  id              String    @id @default(uuid()) @db.Uuid
+  name            String
+  /// First characters of the key, shown in the UI and used for lookup
+  prefix          String    @unique
+  keyHash         String    @unique
+  secretEncrypted String
+  scopes          String[]
+  createdById     String?   @db.Uuid
+  lastUsedAt      DateTime? @db.Timestamptz(3)
+  revokedAt       DateTime? @db.Timestamptz(3)
+  createdAt       DateTime  @default(now()) @db.Timestamptz(3)
+}
+
+model SyncLog {
+  id            String        @id @default(uuid()) @db.Uuid
+  connectorId   String?       @db.Uuid
+  source        SyncSource
+  status        SyncRunStatus
+  dryRun        Boolean       @default(false)
+  startedAt     DateTime      @default(now()) @db.Timestamptz(3)
+  finishedAt    DateTime?     @db.Timestamptz(3)
+  createdCount  Int           @default(0)
+  updatedCount  Int           @default(0)
+  skippedCount  Int           @default(0)
+  failedCount   Int           @default(0)
+  errorsJson    Json?
+  triggeredById String?       @db.Uuid
+
+  connector IntegrationConnector? @relation(fields: [connectorId], references: [id], onDelete: SetNull)
+
+  @@index([startedAt])
+}
+
+// ───────────────────────── notifications ─────────────────────────
+
+model Notification {
+  id         String    @id @default(uuid()) @db.Uuid
+  /// Null = visible to every user holding `permission`
+  userId     String?   @db.Uuid
+  permission String?
+  type       String
+  titleKey   String
+  bodyKey    String
+  paramsJson Json?
+  /// Prevents duplicates from re-running a daily job (e.g. "expiry:30:<cardId>")
+  dedupeKey  String?   @unique
+  readAt     DateTime? @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+  @@index([createdAt])
+}
+
+// ───────────────────────── audit ─────────────────────────
+
+/// Append-only, hash-chained. UPDATE/DELETE/TRUNCATE are blocked by database triggers
+/// (see migration `audit_immutability`), and recordHash = SHA-256 over the canonical record
+/// including prevHash so any edit or deletion breaks every later hash.
+model AuditLog {
+  id            String      @id @default(uuid()) @db.Uuid
+  /// Gapless, assigned under an advisory lock
+  sequenceNo    BigInt      @unique
+  actorUserId   String?     @db.Uuid
+  actorUsername String?
+  actorIp       String?
+  userAgent     String?
+  action        AuditAction
+  entityType    String
+  entityId      String?
+  beforeJson    Json?
+  afterJson     Json?
+  /// 64 zeros for the first record
+  prevHash      String
+  recordHash    String      @unique
+  createdAt     DateTime    @db.Timestamptz(3)
+
+  @@index([entityType, entityId])
+  @@index([actorUserId])
+  @@index([createdAt])
+  @@index([action])
+}

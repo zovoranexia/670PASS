@@ -800,6 +800,7 @@
   "errors": {
     "unauthorized": "Authentication is required.",
     "forbidden": "You do not have permission to perform this action.",
+    "passwordChangeRequired": "You must change your password before you can continue.",
     "notFound": "The requested record was not found.",
     "validationFailed": "Some fields are invalid.",
     "conflict": "This record conflicts with an existing one.",

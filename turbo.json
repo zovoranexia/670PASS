@@ -3,21 +3,37 @@
   "globalDependencies": ["tsconfig.base.json", "eslint.config.mjs", ".prettierrc.json"],
   "tasks": {
     "build": {
-      "dependsOn": ["^build"],
-      "inputs": ["src/**", "locales/**", "package.json", "tsconfig*.json", "tsup.config.ts"],
+      "dependsOn": ["^build", "db:generate"],
+      "inputs": [
+        "src/**",
+        "locales/**",
+        "prisma/**",
+        "package.json",
+        "tsconfig*.json",
+        "tsup.config.ts",
+        "nest-cli.json"
+      ],
       "outputs": ["dist/**"]
     },
     "typecheck": {
-      "dependsOn": ["^build"],
-      "inputs": ["src/**", "package.json", "tsconfig*.json"]
+      "dependsOn": ["^build", "db:generate"],
+      "inputs": ["src/**", "test/**", "prisma/**", "package.json", "tsconfig*.json"]
     },
     "lint": {
-      "dependsOn": ["^build"],
-      "inputs": ["src/**", "locales/**", "package.json", "tsconfig*.json"]
+      "dependsOn": ["^build", "db:generate"],
+      "inputs": ["src/**", "test/**", "locales/**", "prisma/**", "package.json", "tsconfig*.json"]
     },
     "test": {
-      "dependsOn": ["^build"],
-      "inputs": ["src/**", "locales/**", "package.json", "vitest.config.ts"]
+      "dependsOn": ["^build", "db:generate"],
+      "inputs": [
+        "src/**",
+        "test/**",
+        "locales/**",
+        "prisma/**",
+        "package.json",
+        "vitest.config.ts"
+      ],
+      "passThroughEnv": ["TEST_ADMIN_DATABASE_URL"]
     },
     "dev": {
       "cache": false,
@@ -25,6 +41,10 @@
     },
     "clean": {
       "cache": false
+    },
+    "db:generate": {
+      "inputs": ["prisma/schema.prisma", "prisma.config.ts", "package.json"],
+      "outputs": ["src/generated/**"]
     }
   }
 }
