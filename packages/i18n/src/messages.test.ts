@@ -1,4 +1,5 @@
 /// <reference types="node" />
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -173,6 +174,15 @@ describe('coverage of shared enums, roles and permissions', () => {
       const missing = [...used].filter((k) => !flat[locale][k]);
       expect(missing, `${locale} missing validation keys`).toEqual([]);
     }
+  });
+});
+
+describe('generated Messages type', () => {
+  it('is up to date with locales/en.json (run `pnpm --filter @670pass/i18n gen:types`)', () => {
+    const script = fileURLToPath(new URL('../scripts/gen-types.mjs', import.meta.url));
+    expect(() =>
+      execFileSync(process.execPath, [script, '--check'], { stdio: 'pipe' }),
+    ).not.toThrow();
   });
 });
 

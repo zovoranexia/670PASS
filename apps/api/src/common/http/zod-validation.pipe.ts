@@ -6,8 +6,9 @@ export class ZodValidationPipe<T> implements PipeTransform<unknown, T> {
   constructor(private readonly schema: ZodType<T>) {}
 
   transform(value: unknown): T {
-    // ZodError is translated to a localised 400 by AllExceptionsFilter.
-    return this.schema.parse(value);
+    // A request with no body at all is treated as {} so that optional-field schemas accept it and
+    // required fields are reported individually. ZodError becomes a localised 400 in the filter.
+    return this.schema.parse(value === undefined ? {} : value);
   }
 }
 

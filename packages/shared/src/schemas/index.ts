@@ -7,3 +7,4 @@ export * from './license';
 export * from './design';
 export * from './print';
 export * from './integration';
+export * from './consumable';

@@ -834,7 +834,37 @@
     "unsupportedFileType": "Tipu fitxeiru ida-ne'e la suporta.",
     "ldapConnectionFailed": "La bele konekta ba servidór LDAP.",
     "hybridEndpointUnreachable": "La bele hetan enderesu verifikadór públiku.",
-    "auditChainBroken": "Kadeia hash log auditoria kotu."
+    "auditChainBroken": "Kadeia hash log auditoria kotu.",
+    "imageInvalid": "Fitxeiru ne'e laos imajen válidu (JPEG, PNG ka WebP).",
+    "imageTooSmall": "Imajen ki'ik liu. Uza foto ho pixel 200 × 250 ka liu.",
+    "fileRequired": "La iha fitxeiru ne'ebé upload.",
+    "photoRequired": "Presiza foto ahi-oin molok bele submete karta.",
+    "activeCardExists": "Ema ne'e iha karta ativu ona ({serial}). Uza impresaun fali atu troka.",
+    "templateAssetMissing": "Modelu refere ba imajen ne'ebé seidauk upload ({key}).",
+    "departmentHasChildren": "Departamentu ne'e iha sub-unidade. Book ka hamoos uluk.",
+    "departmentInUse": "Ema balu sei hela iha departamentu ne'e.",
+    "departmentCycle": "Departamentu labele tau iha nia-an rasik ka iha nia sub-unidade.",
+    "departmentCodeTaken": "Departamentu ho kódigu ida-ne'e eziste ona.",
+    "personHasCards": "Perfil ida-ne'e iha karta ne'ebé entrega ona, la bele hamoos. Troka deit nia estatutu.",
+    "duplicateNationalId": "Perfil seluk uza ona númeru identidade nasionál ida-ne'e.",
+    "previousCardInvalid": "Karta ida-ne'e la bele troka (sei rascunhu ka troka ona).",
+    "rfidInUse": "Xip RFID ida-ne'e atribui ona ba karta {serial}.",
+    "eidNotAvailable": "ID digitál iha deit ba karta ne'ebé imprime ka entrega ona.",
+    "cardExpiryInPast": "Data validade labele iha pasadu.",
+    "stockInsufficient": "Estoke la to'o ba ajustamentu ida-ne'e.",
+    "signingKeyMissing": "Seidauk iha xave asinatura QR. Halo seed baze dadus.",
+    "verificationBaseUrlRequired": "Hatuur enderesu baze verifikasaun iha Konfigurasaun molok kria kódigu QR.",
+    "hybridKeyRequired": "Hatama xave API verifikadór públiku atu uza modu híbridu.",
+    "importFileInvalid": "La bele lee fitxeiru. Uza modelu CSV ka Excel.",
+    "importTooManyRows": "Fitxeiru iha liña barak liu (maximu {max}).",
+    "importColumnsMissing": "Koluna obrigatóriu sira falta: {columns}.",
+    "duplicateInFile": "Númeru funsionáriu / membru ne'e mosu dala barak iha fitxeiru.",
+    "departmentUnknown": "Departamentu la hatene: {value}.",
+    "zipInvalid": "Arkivu ZIP la válidu ka boot liu.",
+    "integrationNotConfigured": "Integrasaun ida-ne'e seidauk konfigura.",
+    "syncRunning": "Sinkronizasaun ida sei halo hela.",
+    "ldapMissingEmployeeNo": "Entrada direktóriu la iha númeru funsionáriu.",
+    "ldapSafetyBrake": "Ema barak liu lakon husi direktóriu; suspensaun la halo ba prevensaun."
   },
   "validation": {
     "required": "Kampu ida-ne'e obrigatóriu.",
@@ -867,6 +897,7 @@
     "hybridEndpointRequired": "Hatama enderesu verifikadór públiku ba modu híbridu.",
     "invalidFingerprint": "Impresaun digitál hardware la válidu.",
     "invalidPairingCode": "Hatama kódigu ligasaun ho formatu XXXX-XXXX-XXXX.",
-    "duplicateLayerId": "Identifikadór kamada tenke úniku."
+    "duplicateLayerId": "Identifikadór kamada tenke úniku.",
+    "invalidUrl": "Hatama enderesu web ne'ebé válidu (https://…)."
   }
 }

@@ -4,8 +4,9 @@ import pt from '../locales/pt.json';
 import id from '../locales/id.json';
 import { DEFAULT_LOCALE, type Locale } from './locales';
 
-/** Shape of every dictionary. `tet`, `pt` and `id` must match `en` exactly (enforced by the compiler). */
-export type Messages = typeof en;
+import type { Messages } from './messages.generated';
+
+export type { Messages };
 
 type Leaves<T, Prefix extends string = ''> = {
   [K in keyof T & string]: T[K] extends string ? `${Prefix}${K}` : Leaves<T[K], `${Prefix}${K}.`>;

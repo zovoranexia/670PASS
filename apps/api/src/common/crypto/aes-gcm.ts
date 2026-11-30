@@ -48,6 +48,36 @@ export function decryptString(envelope: string, key: Buffer, context: string): s
   return Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString('utf8');
 }
 
+/**
+ * Binary variant for stored files (photos, signatures).
+ * Layout: "670E1" | iv (12) | tag (16) | ciphertext. `aad` should be the object key so a blob
+ * copied to another key fails authentication.
+ */
+const FILE_MAGIC = Buffer.from('670E1');
+
+export function encryptBytes(plain: Buffer, key: Buffer, aad: string): Buffer {
+  if (key.length !== 32) throw new Error('AES-256-GCM requires a 32-byte key');
+  const iv = randomBytes(IV_BYTES);
+  const cipher = createCipheriv('aes-256-gcm', key, iv);
+  cipher.setAAD(Buffer.from(aad, 'utf8'));
+  const ciphertext = Buffer.concat([cipher.update(plain), cipher.final()]);
+  return Buffer.concat([FILE_MAGIC, iv, cipher.getAuthTag(), ciphertext]);
+}
+
+export function decryptBytes(blob: Buffer, key: Buffer, aad: string): Buffer {
+  if (key.length !== 32) throw new Error('AES-256-GCM requires a 32-byte key');
+  const header = FILE_MAGIC.length + IV_BYTES + 16;
+  if (blob.length < header || !blob.subarray(0, FILE_MAGIC.length).equals(FILE_MAGIC)) {
+    throw new Error('Not an encrypted 670PASS object');
+  }
+  const iv = blob.subarray(FILE_MAGIC.length, FILE_MAGIC.length + IV_BYTES);
+  const tag = blob.subarray(FILE_MAGIC.length + IV_BYTES, header);
+  const decipher = createDecipheriv('aes-256-gcm', key, iv);
+  decipher.setAAD(Buffer.from(aad, 'utf8'));
+  decipher.setAuthTag(tag);
+  return Buffer.concat([decipher.update(blob.subarray(header)), decipher.final()]);
+}
+
 export interface DerivedKeys {
   /** Encrypts database fields (national IDs, TOTP secrets, LDAP bind passwords, ...) */
   fieldKey: Buffer;

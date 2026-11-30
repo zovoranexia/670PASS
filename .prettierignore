@@ -8,3 +8,4 @@ bin
 obj
 publish
 generated
+packages/i18n/src/messages.generated.ts

@@ -5,6 +5,18 @@ import { canonicalizeLicensePayload, licensePayloadSchema } from './license';
 import { integrationPersonStatusSchema, personCreateSchema } from './person';
 import { passwordSchema } from './auth';
 import { systemSettingsSchema } from './settings';
+import { ldapConfigSchema, ldapTestOverrideSchema } from './integration';
+
+describe('partial schemas must not re-apply defaults', () => {
+  it('an empty LDAP test override stays empty (so saved settings are never overridden)', () => {
+    expect(ldapTestOverrideSchema.parse({})).toEqual({});
+    expect(ldapTestOverrideSchema.parse({ host: 'ad.example.org' })).toEqual({
+      host: 'ad.example.org',
+    });
+    // ...which is exactly what `ldapConfigSchema.partial()` would get wrong:
+    expect(ldapConfigSchema.partial().parse({})).toMatchObject({ port: 636, useLdaps: true });
+  });
+});
 
 const uuid = '3f2b8c1e-5a47-4d9b-8e21-0c6f7a9d1b34';
 

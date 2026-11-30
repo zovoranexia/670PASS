@@ -8,6 +8,12 @@ import type { ZodError, ZodIssue } from 'zod';
 export function zodIssueToKey(issue: ZodIssue): string {
   if (issue.message.startsWith('validation.')) return issue.message;
   switch (issue.code) {
+    case 'invalid_union': {
+      // e.g. email: z.email().or(z.literal('')) — report the most specific nested problem.
+      const branches = ((issue as { errors?: ZodIssue[][] }).errors ?? []).flat();
+      const specific = branches.map(zodIssueToKey).find((key) => key !== 'validation.invalidValue');
+      return specific ?? 'validation.invalidValue';
+    }
     case 'invalid_type':
       // zod 4 reports "received undefined" for missing values
       return /received undefined/i.test(issue.message)

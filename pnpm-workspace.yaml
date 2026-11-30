@@ -9,3 +9,4 @@ allowBuilds:
   '@prisma/engines': true
   '@swc/core': true
   '@scarf/scarf': false
+  msgpackr-extract: false

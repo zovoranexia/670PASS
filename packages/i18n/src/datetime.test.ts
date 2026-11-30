@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   addDaysToIsoDate,
+  addYearsToIsoDate,
   daysUntilExpiry,
   diffIsoDates,
   endOfDay,
@@ -77,6 +78,13 @@ describe('calendar dates (expiry / issue dates)', () => {
     expect(addDaysToIsoDate('2026-03-01', -1)).toBe('2026-02-28');
     expect(diffIsoDates('2026-11-30', '2026-12-30')).toBe(30);
     expect(diffIsoDates('2026-12-30', '2026-11-30')).toBe(-30);
+  });
+
+  it('adds calendar years, rolling 29 February back in non-leap years', () => {
+    expect(addYearsToIsoDate('2026-12-01', 3)).toBe('2029-12-01');
+    expect(addYearsToIsoDate('2028-02-29', 1)).toBe('2029-02-28');
+    expect(addYearsToIsoDate('2028-02-29', 4)).toBe('2032-02-29');
+    expect(addYearsToIsoDate('2026-05-31', -1)).toBe('2025-05-31');
   });
 
   it('counts days until expiry using the Dili calendar day, not UTC', () => {

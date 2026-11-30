@@ -184,6 +184,14 @@ export function addDaysToIsoDate(isoDate: string, days: number): string {
   return `${String(d.getUTCFullYear()).padStart(4, '0')}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
 }
 
+/** Add calendar years to a `YYYY-MM-DD` date; 29 February rolls back to 28 February in non-leap years. */
+export function addYearsToIsoDate(isoDate: string, years: number): string {
+  const { year, month, day } = parseIsoDate(isoDate);
+  const target = year + years;
+  const lastDay = new Date(Date.UTC(target, month, 0)).getUTCDate();
+  return `${String(target).padStart(4, '0')}-${pad(month)}-${pad(Math.min(day, lastDay))}`;
+}
+
 /** Whole calendar days from `fromIso` to `toIso` (negative when `toIso` is earlier). */
 export function diffIsoDates(fromIso: string, toIso: string): number {
   const a = parseIsoDate(fromIso);

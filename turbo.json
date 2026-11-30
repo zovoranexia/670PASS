@@ -33,7 +33,19 @@
         "package.json",
         "vitest.config.ts"
       ],
-      "passThroughEnv": ["TEST_ADMIN_DATABASE_URL"]
+      "passThroughEnv": [
+        "TEST_ADMIN_DATABASE_URL",
+        "TEST_REDIS_URL",
+        "TEST_MINIO_ENDPOINT",
+        "TEST_MINIO_PORT",
+        "TEST_MINIO_ACCESS_KEY",
+        "TEST_MINIO_SECRET_KEY",
+        "TEST_LDAP_HOST",
+        "TEST_LDAP_PORT",
+        "TEST_LDAP_BIND_DN",
+        "TEST_LDAP_BIND_PASSWORD",
+        "TEST_LDAP_BASE_DN"
+      ]
     },
     "dev": {
       "cache": false,

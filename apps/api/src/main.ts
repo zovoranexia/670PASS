@@ -9,7 +9,11 @@ import { loadConfig } from './config/env.js';
 
 async function bootstrap(): Promise<void> {
   const config = loadConfig(); // fail fast, with a readable message, on bad configuration
-  const app = await NestFactory.create<NestExpressApplication>(AppModule, { bufferLogs: false });
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    bufferLogs: false,
+    // The inbound HMAC webhook signs the exact request bytes, so the raw body must be kept.
+    rawBody: true,
+  });
   configureApp(app, config);
 
   const document = SwaggerModule.createDocument(

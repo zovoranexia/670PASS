@@ -834,7 +834,37 @@
     "unsupportedFileType": "Jenis berkas ini tidak didukung.",
     "ldapConnectionFailed": "Tidak dapat terhubung ke server LDAP.",
     "hybridEndpointUnreachable": "Alamat verifikator publik tidak dapat dijangkau.",
-    "auditChainBroken": "Rantai hash log audit terputus."
+    "auditChainBroken": "Rantai hash log audit terputus.",
+    "imageInvalid": "Berkas bukan gambar yang valid (JPEG, PNG, atau WebP).",
+    "imageTooSmall": "Gambar terlalu kecil. Gunakan foto minimal 200 × 250 piksel.",
+    "fileRequired": "Tidak ada berkas yang diunggah.",
+    "photoRequired": "Foto wajah diperlukan sebelum kartu dapat diajukan.",
+    "activeCardExists": "Orang ini sudah memiliki kartu aktif ({serial}). Gunakan cetak ulang untuk menggantinya.",
+    "templateAssetMissing": "Templat merujuk pada gambar yang belum diunggah ({key}).",
+    "departmentHasChildren": "Departemen ini memiliki sub-unit. Pindahkan atau hapus terlebih dahulu.",
+    "departmentInUse": "Masih ada orang yang ditempatkan di departemen ini.",
+    "departmentCycle": "Departemen tidak dapat ditempatkan di bawah dirinya sendiri atau sub-unitnya.",
+    "departmentCodeTaken": "Departemen dengan kode ini sudah ada.",
+    "personHasCards": "Profil ini memiliki kartu yang sudah diterbitkan dan tidak dapat dihapus. Ubah statusnya saja.",
+    "duplicateNationalId": "Profil lain sudah menggunakan nomor identitas nasional ini.",
+    "previousCardInvalid": "Kartu ini tidak dapat diganti (masih berupa draf, atau sudah diganti).",
+    "rfidInUse": "Chip RFID ini sudah dipasangkan ke kartu {serial}.",
+    "eidNotAvailable": "Identitas digital hanya tersedia untuk kartu yang sudah dicetak atau diserahkan.",
+    "cardExpiryInPast": "Tanggal kedaluwarsa tidak boleh di masa lalu.",
+    "stockInsufficient": "Stok tidak cukup untuk penyesuaian ini.",
+    "signingKeyMissing": "Kunci penandatanganan QR belum dikonfigurasi. Jalankan seed basis data.",
+    "verificationBaseUrlRequired": "Atur alamat dasar verifikasi di Pengaturan sebelum membuat kode QR.",
+    "hybridKeyRequired": "Masukkan kunci API verifikator publik untuk menggunakan mode hibrida.",
+    "importFileInvalid": "Berkas tidak dapat dibaca. Gunakan templat CSV atau Excel.",
+    "importTooManyRows": "Berkas memiliki terlalu banyak baris (maksimum {max}).",
+    "importColumnsMissing": "Kolom wajib tidak ditemukan: {columns}.",
+    "duplicateInFile": "Nomor pegawai / anggota ini muncul lebih dari sekali di berkas.",
+    "departmentUnknown": "Departemen tidak dikenal: {value}.",
+    "zipInvalid": "Arsip ZIP tidak valid atau terlalu besar.",
+    "integrationNotConfigured": "Integrasi ini belum dikonfigurasi.",
+    "syncRunning": "Sinkronisasi sedang berjalan.",
+    "ldapMissingEmployeeNo": "Entri direktori tidak memiliki nomor pegawai.",
+    "ldapSafetyBrake": "Terlalu banyak orang yang hilang dari direktori; penangguhan dilewati sebagai tindakan pencegahan."
   },
   "validation": {
     "required": "Isian ini wajib diisi.",
@@ -867,6 +897,7 @@
     "hybridEndpointRequired": "Masukkan alamat verifikator publik untuk mode hibrida.",
     "invalidFingerprint": "Sidik jari perangkat keras tidak valid.",
     "invalidPairingCode": "Masukkan kode pemasangan dengan format XXXX-XXXX-XXXX.",
-    "duplicateLayerId": "Pengenal lapisan harus unik."
+    "duplicateLayerId": "Pengenal lapisan harus unik.",
+    "invalidUrl": "Masukkan alamat web yang valid (https://…)."
   }
 }

@@ -11,7 +11,7 @@ On-premise, white-label **ID Card Management System** for enterprises and govern
 ```
 apps/
   web/            Next.js backoffice, designer, capture studio, verifier      (Phase 4)
-  api/            NestJS REST + WebSocket API, Prisma, BullMQ                 (Phase 2 done, 3 next)
+  api/            NestJS REST + WebSocket API, Prisma, BullMQ                 (Phases 2–3 done)
   print-agent/    .NET 8 Windows service + tray app                           (Phase 5)
 packages/
   shared/         @670pass/shared — Zod schemas, enums, RBAC matrix, CR80 geometry, QR payloads
@@ -40,7 +40,7 @@ pnpm format       # Prettier
 | ----- | ------------------------------------------------------------------- | ------- |
 | 1     | Monorepo, `@670pass/shared`, `@670pass/i18n`, `Asia/Dili` utilities | ✅ done |
 | 2     | Prisma schema, auth, RBAC guards, audit hash chain, licensing       | ✅ done |
-| 3     | API modules and integration connectors                              | ⏳      |
+| 3     | API modules and integration connectors                              | ✅ done |
 | 4     | Web backoffice, capture studio, card designer                       | ⏳      |
 | 5     | .NET 8 print agent                                                  | ⏳      |
 | 6     | Ubuntu 26.04 deployment, hardening, docs                            | ⏳      |

@@ -31,6 +31,23 @@ const envSchema = z.object({
   LICENSE_PUBLIC_KEYS: z.string().optional(),
   LICENSE_PUBLIC_KEYS_FILE: z.string().optional(),
   UNLICENSED_PROFILE_CAP: z.coerce.number().int().min(0).default(25),
+
+  /** `minio` in production; `memory` for tests / throw-away development only */
+  STORAGE_DRIVER: z.enum(['minio', 'memory']).default('minio'),
+  MINIO_ENDPOINT: z.string().default('localhost'),
+  MINIO_PORT: z.coerce.number().int().min(1).max(65535).default(9000),
+  MINIO_USE_SSL: bool.default(false),
+  MINIO_ACCESS_KEY: z.string().default(''),
+  MINIO_SECRET_KEY: z.string().default(''),
+  MINIO_BUCKET: z.string().min(3).max(63).default('670pass'),
+
+  /** BullMQ workers + schedulers. Disabled in tests and when Redis is unavailable. */
+  JOBS_ENABLED: bool.default(true),
+  /** e.g. smtps://user:pass@smtp.example.org:465 — unset disables e-mail digests */
+  SMTP_URL: z.string().optional(),
+  SMTP_FROM: z.string().default('670PASS <no-reply@670pass.local>'),
+  /** Written by deploy/scripts/backup.sh, read by the dashboard Backup Health widget */
+  BACKUP_STATUS_FILE: z.string().default('/var/backups/670pass/status.json'),
 });
 
 export interface AppConfig {
@@ -52,6 +69,19 @@ export interface AppConfig {
   /** keyId -> PEM public key */
   licensePublicKeys: Record<string, string>;
   unlicensedProfileCap: number;
+  storage: {
+    driver: 'minio' | 'memory';
+    endpoint: string;
+    port: number;
+    useSsl: boolean;
+    accessKey: string;
+    secretKey: string;
+    bucket: string;
+  };
+  jobsEnabled: boolean;
+  smtpUrl: string | null;
+  smtpFrom: string;
+  backupStatusFile: string;
 }
 
 export const APP_CONFIG = Symbol('APP_CONFIG');
@@ -107,5 +137,18 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     licenseFingerprintSalt: e.LICENSE_FINGERPRINT_SALT,
     licensePublicKeys: parsePublicKeys(e.LICENSE_PUBLIC_KEYS, e.LICENSE_PUBLIC_KEYS_FILE),
     unlicensedProfileCap: e.UNLICENSED_PROFILE_CAP,
+    storage: {
+      driver: e.STORAGE_DRIVER,
+      endpoint: e.MINIO_ENDPOINT,
+      port: e.MINIO_PORT,
+      useSsl: e.MINIO_USE_SSL,
+      accessKey: e.MINIO_ACCESS_KEY,
+      secretKey: e.MINIO_SECRET_KEY,
+      bucket: e.MINIO_BUCKET,
+    },
+    jobsEnabled: e.JOBS_ENABLED,
+    smtpUrl: e.SMTP_URL?.trim() || null,
+    smtpFrom: e.SMTP_FROM,
+    backupStatusFile: e.BACKUP_STATUS_FILE,
   };
 }

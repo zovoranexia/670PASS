@@ -139,3 +139,16 @@ export type CardTemplateInput = z.infer<typeof cardTemplateSchema>;
 export function createEmptyDesign(): DesignDocument {
   return designDocumentSchema.parse({});
 }
+
+/** Update body: every field optional and — unlike the create schema — no defaults, so a PATCH never resets anything. */
+export const cardTemplateUpdateSchema = z.object({
+  name: requiredText(120).optional(),
+  category: z.enum(PERSON_CATEGORY_VALUES).nullable().optional(),
+  orientation: z.enum(CARD_ORIENTATIONS).optional(),
+  frontDesign: designDocumentSchema.optional(),
+  backDesign: designDocumentSchema.optional(),
+  uvOverlay: designDocumentSchema.nullable().optional(),
+  isDefault: z.boolean().optional(),
+  isActive: z.boolean().optional(),
+});
+export type CardTemplateUpdateInput = z.infer<typeof cardTemplateUpdateSchema>;

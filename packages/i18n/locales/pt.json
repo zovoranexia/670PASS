@@ -834,7 +834,37 @@
     "unsupportedFileType": "Este tipo de ficheiro não é suportado.",
     "ldapConnectionFailed": "Não foi possível ligar ao servidor LDAP.",
     "hybridEndpointUnreachable": "Não foi possível contactar o verificador público.",
-    "auditChainBroken": "A cadeia de hashes do registo de auditoria está quebrada."
+    "auditChainBroken": "A cadeia de hashes do registo de auditoria está quebrada.",
+    "imageInvalid": "O ficheiro não é uma imagem válida (JPEG, PNG ou WebP).",
+    "imageTooSmall": "A imagem é demasiado pequena. Utilize uma fotografia com pelo menos 200 × 250 píxeis.",
+    "fileRequired": "Nenhum ficheiro foi carregado.",
+    "photoRequired": "É necessária uma fotografia de rosto antes de submeter o cartão.",
+    "activeCardExists": "Esta pessoa já tem um cartão ativo ({serial}). Utilize a reimpressão para o substituir.",
+    "templateAssetMissing": "O modelo refere uma imagem que não foi carregada ({key}).",
+    "departmentHasChildren": "Este departamento tem subunidades. Mova-as ou elimine-as primeiro.",
+    "departmentInUse": "Ainda há pessoas atribuídas a este departamento.",
+    "departmentCycle": "Um departamento não pode ser colocado dentro de si próprio ou de uma das suas subunidades.",
+    "departmentCodeTaken": "Já existe um departamento com este código.",
+    "personHasCards": "Este perfil tem cartões emitidos e não pode ser eliminado. Altere antes o estado.",
+    "duplicateNationalId": "Outro perfil já utiliza este número de documento de identificação.",
+    "previousCardInvalid": "Este cartão não pode ser substituído (ainda é um rascunho ou já foi substituído).",
+    "rfidInUse": "Este chip RFID já está atribuído ao cartão {serial}.",
+    "eidNotAvailable": "A identificação digital só está disponível para cartões impressos ou entregues.",
+    "cardExpiryInPast": "A data de validade não pode estar no passado.",
+    "stockInsufficient": "Não há stock suficiente para este ajuste.",
+    "signingKeyMissing": "Não há nenhuma chave de assinatura de QR configurada. Execute o seed da base de dados.",
+    "verificationBaseUrlRequired": "Defina o endereço base de verificação nas Definições antes de gerar códigos QR.",
+    "hybridKeyRequired": "Introduza a chave de API do verificador público para usar o modo híbrido.",
+    "importFileInvalid": "Não foi possível ler o ficheiro. Utilize o modelo CSV ou Excel.",
+    "importTooManyRows": "O ficheiro tem demasiadas linhas (máximo {max}).",
+    "importColumnsMissing": "Faltam colunas obrigatórias: {columns}.",
+    "duplicateInFile": "Este número de funcionário / membro aparece mais do que uma vez no ficheiro.",
+    "departmentUnknown": "Departamento desconhecido: {value}.",
+    "zipInvalid": "O arquivo ZIP é inválido ou demasiado grande.",
+    "integrationNotConfigured": "Esta integração ainda não está configurada.",
+    "syncRunning": "Já está a decorrer uma sincronização.",
+    "ldapMissingEmployeeNo": "A entrada do diretório não tem número de funcionário.",
+    "ldapSafetyBrake": "Faltam demasiadas pessoas no diretório; a suspensão foi ignorada por precaução."
   },
   "validation": {
     "required": "Este campo é obrigatório.",
@@ -867,6 +897,7 @@
     "hybridEndpointRequired": "Introduza o endereço do verificador público para o modo híbrido.",
     "invalidFingerprint": "A impressão digital do hardware é inválida.",
     "invalidPairingCode": "Introduza o código de emparelhamento no formato XXXX-XXXX-XXXX.",
-    "duplicateLayerId": "Os identificadores das camadas devem ser únicos."
+    "duplicateLayerId": "Os identificadores das camadas devem ser únicos.",
+    "invalidUrl": "Introduza um endereço web válido (https://…)."
   }
 }

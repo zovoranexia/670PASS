@@ -834,7 +834,37 @@
     "unsupportedFileType": "This file type is not supported.",
     "ldapConnectionFailed": "Could not connect to the LDAP server.",
     "hybridEndpointUnreachable": "The public verifier endpoint could not be reached.",
-    "auditChainBroken": "The audit log hash chain is broken."
+    "auditChainBroken": "The audit log hash chain is broken.",
+    "imageInvalid": "The file is not a valid image (JPEG, PNG or WebP).",
+    "imageTooSmall": "The image is too small. Use a photo of at least 200 × 250 pixels.",
+    "fileRequired": "No file was uploaded.",
+    "photoRequired": "A portrait photo is required before a card can be submitted.",
+    "activeCardExists": "This person already has an active card ({serial}). Use reprint to replace it.",
+    "templateAssetMissing": "The template refers to an image that has not been uploaded ({key}).",
+    "departmentHasChildren": "This department has sub-units. Move or delete them first.",
+    "departmentInUse": "People are still assigned to this department.",
+    "departmentCycle": "A department cannot be placed under itself or one of its sub-units.",
+    "departmentCodeTaken": "A department with this code already exists.",
+    "personHasCards": "This profile has issued cards and cannot be deleted. Change its status instead.",
+    "duplicateNationalId": "Another profile already uses this national ID number.",
+    "previousCardInvalid": "This card cannot be replaced (it is still a draft, or was already replaced).",
+    "rfidInUse": "This RFID chip is already assigned to card {serial}.",
+    "eidNotAvailable": "A digital ID is only available for printed or issued cards.",
+    "cardExpiryInPast": "The expiry date must not be in the past.",
+    "stockInsufficient": "There is not enough stock for this adjustment.",
+    "signingKeyMissing": "No QR signing key is configured. Run the database seed.",
+    "verificationBaseUrlRequired": "Set the verification base URL in Settings before generating QR codes.",
+    "hybridKeyRequired": "Enter the public verifier API key to use hybrid mode.",
+    "importFileInvalid": "The file could not be read. Use the CSV or Excel template.",
+    "importTooManyRows": "The file has too many rows (maximum {max}).",
+    "importColumnsMissing": "Required columns are missing: {columns}.",
+    "duplicateInFile": "This staff / member number appears more than once in the file.",
+    "departmentUnknown": "Unknown department: {value}.",
+    "zipInvalid": "The ZIP archive is invalid or too large.",
+    "integrationNotConfigured": "This integration is not configured yet.",
+    "syncRunning": "A synchronisation is already running.",
+    "ldapMissingEmployeeNo": "The directory entry has no employee number.",
+    "ldapSafetyBrake": "Too many people are missing from the directory; suspension was skipped as a precaution."
   },
   "validation": {
     "required": "This field is required.",
@@ -867,6 +897,7 @@
     "hybridEndpointRequired": "Enter the public verifier address for hybrid mode.",
     "invalidFingerprint": "The hardware fingerprint is invalid.",
     "invalidPairingCode": "Enter the pairing code in the format XXXX-XXXX-XXXX.",
-    "duplicateLayerId": "Layer identifiers must be unique."
+    "duplicateLayerId": "Layer identifiers must be unique.",
+    "invalidUrl": "Enter a valid web address (https://…)."
   }
 }
