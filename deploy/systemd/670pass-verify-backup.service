@@ -1,0 +1,11 @@
+[Unit]
+Description=670PASS restore drill (restores the newest backup into a scratch database)
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=@DEPLOY_DIR@
+ExecStart=@DEPLOY_DIR@/scripts/verify-backup.sh
+Nice=15
+IOSchedulingClass=idle

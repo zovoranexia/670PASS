@@ -4,6 +4,11 @@
   "private": true,
   "description": "670PASS NestJS API: auth, RBAC, audit chain, licensing, card lifecycle",
   "license": "UNLICENSED",
+  "files": [
+    "dist",
+    "prisma",
+    "prisma.config.ts"
+  ],
   "type": "module",
   "scripts": {
     "db:generate": "prisma generate",
@@ -17,7 +22,9 @@
     "typecheck": "tsc -p tsconfig.json",
     "lint": "eslint .",
     "test": "vitest run",
-    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "db:seed:prod": "node dist/seed/run.js",
+    "db:migrate:prod": "prisma migrate deploy"
   },
   "dependencies": {
     "@670pass/i18n": "workspace:*",
@@ -49,6 +56,7 @@
     "nodemailer": "^10.6.1",
     "otpauth": "^9.6.0",
     "pg": "^8.23.1",
+    "prisma": "7.10.1",
     "qrcode": "^1.5.4",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
@@ -69,7 +77,6 @@
     "@types/qrcode": "^1.5.6",
     "@types/supertest": "^7.2.1",
     "jsqr": "^1.4.0",
-    "prisma": "7.10.1",
     "socket.io-client": "^4.8.4",
     "supertest": "^7.3.2",
     "tsx": "^4.23.15",

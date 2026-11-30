@@ -40,3 +40,11 @@ Thumbs.db
 
 # Claude Code local state
 .claude/settings.local.json
+
+# deployment: site-specific files that must never be committed
+deploy/.env
+deploy/certs/
+deploy/config/license-public-keys.json
+deploy/.last-backup
+deploy/.previous-version
+release/

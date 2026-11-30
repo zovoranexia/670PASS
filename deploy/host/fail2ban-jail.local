@@ -1,0 +1,17 @@
+# 670PASS (installed to /etc/fail2ban/jail.d/670pass.local)
+[DEFAULT]
+bantime  = 1h
+findtime = 10m
+maxretry = 5
+# Never ban the local network the administrators work from
+ignoreip = 127.0.0.1/8 ::1
+
+[sshd]
+enabled = true
+backend = systemd
+
+[recidive]
+enabled  = true
+bantime  = 1w
+findtime = 1d
+maxretry = 3

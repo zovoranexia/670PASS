@@ -1,11 +1,10 @@
 # @670pass/api
 
-NestJS 12 (ESM) + Prisma 7 + PostgreSQL 16 + Redis 7 + MinIO. The whole backend: authentication, RBAC,
+NestJS 12 (ESM) + Prisma 7 + PostgreSQL 16 + Redis 7 + encrypted object storage (files on disk, or any S3-compatible server such as MinIO). The whole backend: authentication, RBAC,
 tamper-evident audit log, offline licensing (Phase 2) and the business modules — persons, cards,
 verification, consumables, imports, integrations and scheduled jobs (Phase 3).
 
-Not here yet: the Windows Print Agent bridge (agents, jobs, WebSocket gateway) and the 300 DPI card
-renderer (Phase 5); the web UI (Phase 4).
+The print bridge (agents, jobs, Socket.IO gateways, 300 DPI renderer; Phase 5) and the production image / Compose stack (Phase 6, `deploy/`) are described in the repository README and `docs/`.
 
 ## Setup
 

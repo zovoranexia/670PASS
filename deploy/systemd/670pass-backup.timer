@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily 670PASS backup at 02:00 Dili time
+
+[Timer]
+OnCalendar=*-*-* 02:00:00 Asia/Dili
+RandomizedDelaySec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

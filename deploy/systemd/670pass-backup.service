@@ -1,0 +1,11 @@
+[Unit]
+Description=670PASS backup (database, stored files, configuration)
+Requires=docker.service
+After=docker.service 670pass.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=@DEPLOY_DIR@
+ExecStart=@DEPLOY_DIR@/scripts/backup.sh
+Nice=10
+IOSchedulingClass=idle

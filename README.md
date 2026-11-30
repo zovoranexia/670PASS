@@ -18,7 +18,8 @@ packages/
   i18n/           @670pass/i18n   — 4-language dictionaries, Asia/Dili date/number helpers
 tools/
   license-keygen/ vendor CLI: Ed25519 keys + hardware-bound .lic files
-deploy/           Docker, Nginx, backup/restore, Ubuntu 26.04 guide           (Phase 6)
+deploy/           Docker Compose stack, Nginx, backup/restore, host hardening  (Phase 6 done)
+docs/             Installation, operations, Windows agent and security guides
 ```
 
 ## Getting started
@@ -34,7 +35,7 @@ pnpm test
 pnpm format       # Prettier
 ```
 
-Running the web app against a local API is described in [apps/web/README.md](apps/web/README.md). The Windows Print Agent (build, install, pairing, calibration) is described in [apps/print-agent/README.md](apps/print-agent/README.md).
+Running the web app against a local API is described in [apps/web/README.md](apps/web/README.md). The Windows Print Agent (build, install, pairing, calibration) is described in [apps/print-agent/README.md](apps/print-agent/README.md). **Installing and running the system** (Ubuntu Server 26.04, Docker, backups, updates): start at [docs/README.md](docs/README.md).
 
 ## Status
 
@@ -45,7 +46,7 @@ Running the web app against a local API is described in [apps/web/README.md](app
 | 3     | API modules and integration connectors                              | ✅ done |
 | 4     | Web backoffice, capture studio, card designer, offline verifier PWA | ✅ done |
 | 5     | .NET 8 print agent, Socket.IO bridge, 300 DPI server renderer       | ✅ done |
-| 6     | Ubuntu 26.04 deployment, hardening, docs                            | ⏳      |
+| 6     | Ubuntu 26.04 deployment, hardening, docs                            | ✅ done |
 
 ## Conventions worth knowing
 

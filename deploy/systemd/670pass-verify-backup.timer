@@ -1,0 +1,9 @@
+[Unit]
+Description=Monthly 670PASS restore drill
+
+[Timer]
+OnCalendar=*-*-01 04:30:00 Asia/Dili
+Persistent=true
+
+[Install]
+WantedBy=timers.target

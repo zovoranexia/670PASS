@@ -35,6 +35,8 @@ dotnet publish src/Pass670.PrintAgent.Tray    -c Release -r win-x64 --self-conta
 
 Self-contained builds need no .NET install on the workstation.
 
+**Installable package.** `scripts\Publish-PrintAgent.ps1 -Version 1.0.0` runs the tests, publishes both programs (self-contained, win-x64) and zips them together with `Install-PrintAgent.ps1` / `Uninstall-PrintAgent.ps1` (`-FrameworkDependent` for a smaller package). The install script does everything in the next section in one go — copy files, lock down the data folder, trust the server certificate, register the service and tray start-up, pair — and supports `-WhatIf`. The operator-facing walkthrough is [docs/windows-print-agent.md](../../docs/windows-print-agent.md).
+
 ## Install
 
 Run these in an **elevated** PowerShell on the printing PC.

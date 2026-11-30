@@ -6,12 +6,18 @@ import {
   encryptBytes,
   type DerivedKeys,
 } from '../common/crypto/aes-gcm.js';
-import { MemoryObjectStore, MinioObjectStore, type ObjectStore } from './object-store.js';
+import {
+  FilesystemObjectStore,
+  MemoryObjectStore,
+  MinioObjectStore,
+  type ObjectStore,
+} from './object-store.js';
 
 export const OBJECT_STORE = Symbol('OBJECT_STORE');
 
 export function createObjectStore(config: AppConfig): ObjectStore {
   if (config.storage.driver === 'memory') return new MemoryObjectStore();
+  if (config.storage.driver === 'fs') return new FilesystemObjectStore(config.storage.path);
   return new MinioObjectStore(config.storage);
 }
 
@@ -31,7 +37,7 @@ export function contentTypeForKey(key: string): string {
 /**
  * Every object (portraits, signatures, renders, handover proofs) is encrypted with AES-256-GCM
  * before it leaves the API process, using a key derived from MASTER_KEY and the object key as AAD.
- * MinIO therefore only ever stores ciphertext, independent of any MinIO-side KMS setup.
+ * The object store (files on disk, MinIO or any S3 server) therefore only ever holds ciphertext.
  */
 @Injectable()
 export class StorageService implements OnModuleInit {

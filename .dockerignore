@@ -1,0 +1,27 @@
+# Docker build context = repository root. Keep it small and free of local state and secrets.
+**/node_modules
+**/.next
+**/dist
+**/.turbo
+**/coverage
+**/*.tsbuildinfo
+.git
+.claude
+.vscode
+.idea
+
+# secrets and local configuration never enter an image
+**/.env
+**/.env.*
+!**/.env.example
+**/*.pem
+**/*.key
+**/*.lic
+license-keys
+
+# not part of the server images
+apps/print-agent
+deploy
+docs
+tools
+**/*.md

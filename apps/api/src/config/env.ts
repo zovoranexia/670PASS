@@ -32,8 +32,12 @@ const envSchema = z.object({
   LICENSE_PUBLIC_KEYS_FILE: z.string().optional(),
   UNLICENSED_PROFILE_CAP: z.coerce.number().int().min(0).default(25),
 
-  /** `minio` in production; `memory` for tests / throw-away development only */
-  STORAGE_DRIVER: z.enum(['minio', 'memory']).default('minio'),
+  /**
+   * `fs`: encrypted files in STORAGE_PATH (the default of the Docker deployment);
+   * `minio`: any S3-compatible server; `memory`: tests / throw-away development only
+   */
+  STORAGE_DRIVER: z.enum(['minio', 'fs', 'memory']).default('minio'),
+  STORAGE_PATH: z.string().min(1).default('/var/lib/670pass/objects'),
   MINIO_ENDPOINT: z.string().default('localhost'),
   MINIO_PORT: z.coerce.number().int().min(1).max(65535).default(9000),
   MINIO_USE_SSL: bool.default(false),
@@ -79,7 +83,9 @@ export interface AppConfig {
   licensePublicKeys: Record<string, string>;
   unlicensedProfileCap: number;
   storage: {
-    driver: 'minio' | 'memory';
+    driver: 'minio' | 'fs' | 'memory';
+    /** Root directory of the `fs` driver */
+    path: string;
     endpoint: string;
     port: number;
     useSsl: boolean;
@@ -152,6 +158,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     unlicensedProfileCap: e.UNLICENSED_PROFILE_CAP,
     storage: {
       driver: e.STORAGE_DRIVER,
+      path: e.STORAGE_PATH,
       endpoint: e.MINIO_ENDPOINT,
       port: e.MINIO_PORT,
       useSsl: e.MINIO_USE_SSL,

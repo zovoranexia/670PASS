@@ -1,0 +1,5 @@
+// 670PASS: apply security updates automatically; reboot only in the quiet window (Asia/Dili time).
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-WithUsers "false";
+Unattended-Upgrade::Automatic-Reboot-Time "03:30";
+Unattended-Upgrade::Remove-Unused-Dependencies "true";
